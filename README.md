@@ -82,7 +82,7 @@ Outros comandos do `package.json`: `lint`, `typecheck`, `test`, `test:e2e`, `tes
 ## Contato
 
 - E-mail: yohanvallier01@gmail.com
-- LinkedIn: https://www.linkedin.com/in/yohan-vallier-895a342b7
+- LinkedIn: https://www.linkedin.com/in/yohan-vallier
 - Site: https://yohanvallier.github.io/VALLIERFLUX/
 
 O repositório não tem arquivo de licença aberta: o código não é para reuso sem autorização.
