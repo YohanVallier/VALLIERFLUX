@@ -35,10 +35,10 @@ export const navigation: Array<{ id: SectionId; label: string }> = [
 
 export const hero = {
   owner: siteConfig.owner,
-  professionalIdentity: 'Ciência de Dados · Automação · Desenvolvimento Full Stack',
-  title: 'Transformando ideias em soluções digitais inteligentes.',
+  professionalIdentity: 'Estudante de Ciência de Dados · Planilhas e automação com Python',
+  title: 'Aprendendo a transformar planilha e rotina em automação.',
   subtitle:
-    'Desenvolvedor com foco em Ciência de Dados, Automação e Full Stack. Construindo aplicações, otimizando processos e transformando dados em soluções.',
+    'Portfólio de estudo de quem está começando. Duas frentes: organizar e tratar dados, principalmente planilhas, e automatizar essa rotina com Python. Os projetos estão em desenvolvimento e não há serviço sendo vendido.',
   primaryAction: { label: 'Explorar projetos', href: '#projetos' },
   secondaryAction: { label: 'Entrar em contato', href: '#contato' },
 };
@@ -49,9 +49,9 @@ export const socialLinks = [
 ];
 
 export const contact = {
-  title: 'Vamos construir algo interessante?',
+  title: 'Vamos conversar sobre dados e automação?',
   description:
-    'Estou aberto a oportunidades, projetos freelance e colaborações envolvendo tecnologia, desenvolvimento e automação.',
+    'Estou aprendendo em público. Se você quer trocar ideia sobre planilha, Python ou sobre os projetos deste site, pode me chamar. Ainda não ofereço serviço pago: o que existe aqui está em desenvolvimento.',
   emailAction: {
     label: 'Enviar e-mail',
     href: `mailto:${siteConfig.email}`,
@@ -67,9 +67,9 @@ export const contact = {
 export const seo = {
   title: 'VALLIER FLUX | Yohan Vallier',
   description:
-    'VALLIER.FLUX — portfólio de Yohan Vallier. Ciência de Dados, Automação e Desenvolvimento Full Stack. CODE. DATA. AUTOMATION.',
+    'VALLIER.FLUX — portfólio de estudo de Yohan Vallier. Planilhas e automação com Python, em desenvolvimento. CODE. DATA. AUTOMATION.',
   socialDescription:
-    'Ciência de Dados, Automação e Desenvolvimento Full Stack. CODE. DATA. AUTOMATION.',
+    'Estudante de Ciência de Dados. Planilhas e automação com Python, em desenvolvimento. CODE. DATA. AUTOMATION.',
   language: 'pt-BR',
   locale: 'pt_BR',
   themeColor: '#08060D',

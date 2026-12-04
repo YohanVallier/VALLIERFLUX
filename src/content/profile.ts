@@ -14,11 +14,11 @@ export const profileEvidence: Evidence[] = [
 export const profile = {
   title: 'Sobre Mim',
   paragraphs: [
-    'Sou estudante de Ciência de Dados e desenvolvedor interessado em tecnologia, inovação e desenvolvimento de soluções digitais. Tenho experiência prática com Python, análise e tratamento de dados, automação de processos e integração de ferramentas, buscando transformar tarefas complexas e repetitivas em soluções mais eficientes.',
-    'Também atuo na área de desenvolvimento Full Stack, trabalhando com tecnologias como JavaScript, HTML, CSS, React e PHP, além de explorar o desenvolvimento mobile, criação de Landing Pages e personalização e manutenção de sites WordPress.',
-    'Tenho interesse também em infraestrutura básica, configuração de ambientes, controle de versão e QA (Quality Assurance), incluindo testes, identificação de falhas e validação de funcionalidades.',
-    'Gosto de aprender novas tecnologias, desenvolver projetos práticos e explorar diferentes abordagens para resolver problemas. Busco constantemente aprimorar minhas habilidades técnicas, aplicando boas práticas de programação, organização de código e documentação.',
-    'Meu objetivo é desenvolver soluções completas, unindo desenvolvimento de software, ciência de dados e automação para atender às necessidades de empresas e profissionais.',
+    'Sou estudante de Ciência de Dados na UNINTER e estou aprendendo a programar na prática, com o Cursor como recurso de estudo. Sou iniciante, e este site é onde eu registro o que estou construindo — não uma vitrine de serviços entregues.',
+    'O foco do meu estudo está em duas frentes: organizar e tratar dados, principalmente planilhas, e automatizar essa rotina com Python. O que pratico aqui nasce de problemas pequenos e concretos, como juntar planilhas de filiais em um relatório único.',
+    'Desenvolvimento web, React, n8n, monitoramento, WordPress e terminal aparecem como prática ao redor dessas duas frentes. Eu não me apresento nessas áreas ao mesmo tempo, e não faço promessa de prazo ou resultado.',
+    'Ainda não tenho cliente, contrato ou projeto entregue. Nenhum texto deste site inventa experiência, empresa, métrica ou nível de domínio: o que está aqui é o que existe no código dos meus repositórios, em desenvolvimento.',
+    'Meu objetivo, por enquanto, é aprender o suficiente para explicar e alterar esses projetos sem depender inteiramente do editor. O que eu puder oferecer vem depois disso, e só quando estiver comprovado.',
   ],
   evidence: profileEvidence,
 };
