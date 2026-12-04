@@ -14,7 +14,8 @@ export const profileEvidence: Evidence[] = [
 export const profile = {
   title: 'Sobre Mim',
   paragraphs: [
-    'Sou estudante de Ciência de Dados na UNINTER e estou aprendendo a programar na prática, com o Cursor como recurso de estudo. Sou iniciante, e este site é onde eu registro o que estou construindo — não uma vitrine de serviços entregues.',
+    'Sou estudante de Ciência de Dados na UNINTER e desenvolvedor full stack iniciante, aprendendo na prática com o Cursor como recurso de estudo. Este site é onde eu registro o que estou construindo — não uma vitrine de serviços entregues.',
+    'No full stack, estudo o caminho completo: front-end com HTML, CSS, JavaScript, TypeScript e React (este site é a minha prática) e back-end com Python, FastAPI e PHP, incluindo APIs e banco de dados. Ainda são projetos em desenvolvimento, não especialidade.',
     'O foco do meu estudo está em duas frentes: organizar e tratar dados, principalmente planilhas, e automatizar essa rotina com Python. O que pratico aqui nasce de problemas pequenos e concretos, como juntar planilhas de filiais em um relatório único.',
     'Desenvolvimento web, React, n8n, monitoramento, WordPress e terminal aparecem como prática ao redor dessas duas frentes. Eu não me apresento nessas áreas ao mesmo tempo, e não faço promessa de prazo ou resultado.',
     'Ainda não tenho cliente, contrato ou projeto entregue. Nenhum texto deste site inventa experiência, empresa, métrica ou nível de domínio: o que está aqui é o que existe no código dos meus repositórios, em desenvolvimento.',

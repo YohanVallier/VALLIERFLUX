@@ -21,7 +21,7 @@ interface ServiceContent {
 export const servicesContent = {
   title: 'Soluções que podemos desenvolver',
   description:
-    'O que eu estou aprendendo a desenvolver nos meus próprios projetos, em estudo. Nenhum destes itens é um serviço vendido, não há preço publicado e não há prazo combinado: são possibilidades de prática, não ofertas comerciais.',
+    'O que eu estudo e pratico nos meus próprios projetos. Sou desenvolvedor full stack iniciante, com duas frentes principais agora: planilhas e automação com Python. Nenhum destes itens é um serviço vendido ainda: não há preço publicado nem prazo combinado.',
 };
 
 export const services: ServiceContent[] = [
@@ -83,8 +83,15 @@ export const services: ServiceContent[] = [
     id: 'react-interfaces',
     title: 'Desenvolvimento de interfaces React',
     description:
-      'Prática em andamento: interfaces com componentes reutilizáveis, atenção à responsividade e integração com APIs.',
+      'Front-end em prática: interfaces com componentes reutilizáveis, atenção à responsividade e integração com APIs. Este site é o exemplo.',
     iconId: 'component',
+  },
+  {
+    id: 'full-stack-apps',
+    title: 'Desenvolvimento full stack (front-end + back-end)',
+    description:
+      'Frente que estou desenvolvendo agora: ligar a interface (React, HTML, CSS, JavaScript, TypeScript) ao servidor (Python/FastAPI ou PHP), com APIs e banco de dados.',
+    iconId: 'panels-top-left',
   },
   {
     id: 'software-qa',

@@ -35,10 +35,10 @@ export const navigation: Array<{ id: SectionId; label: string }> = [
 
 export const hero = {
   owner: siteConfig.owner,
-  professionalIdentity: 'Estudante de Ciência de Dados · Planilhas e automação com Python',
+  professionalIdentity: 'Desenvolvedor Full Stack iniciante · Planilhas e automação com Python',
   title: 'Aprendendo a transformar planilha e rotina em automação.',
   subtitle:
-    'Portfólio de estudo de quem está começando. Duas frentes: organizar e tratar dados, principalmente planilhas, e automatizar essa rotina com Python. Os projetos estão em desenvolvimento e não há serviço sendo vendido.',
+    'Estudo full stack, do front-end ao back-end, com foco atual em duas frentes: organizar e tratar dados, principalmente planilhas, e automatizar essa rotina com Python. Os projetos estão em desenvolvimento, sem cliente ainda.',
   primaryAction: { label: 'Explorar projetos', href: '#projetos' },
   secondaryAction: { label: 'Entrar em contato', href: '#contato' },
 };
@@ -67,9 +67,9 @@ export const contact = {
 export const seo = {
   title: 'VALLIER FLUX | Yohan Vallier',
   description:
-    'VALLIER.FLUX — portfólio de estudo de Yohan Vallier. Planilhas e automação com Python, em desenvolvimento. CODE. DATA. AUTOMATION.',
+    'VALLIER.FLUX — portfólio de Yohan Vallier, desenvolvedor full stack iniciante. Front-end e back-end em desenvolvimento, com foco em planilhas e automação com Python. CODE. DATA. AUTOMATION.',
   socialDescription:
-    'Estudante de Ciência de Dados. Planilhas e automação com Python, em desenvolvimento. CODE. DATA. AUTOMATION.',
+    'Desenvolvedor full stack iniciante. Planilhas e automação com Python, em desenvolvimento. CODE. DATA. AUTOMATION.',
   language: 'pt-BR',
   locale: 'pt_BR',
   themeColor: '#08060D',
