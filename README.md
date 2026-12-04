@@ -13,7 +13,7 @@ Publicado em **[yohanvallier.github.io/VALLIERFLUX](https://yohanvallier.github.
 - Build que gera HTML estático: o script `scripts/prerender.ts` monta `dist/index.html`.
 - Formulário de contato que envia via endpoint configurado; sem endpoint, o botão fica desligado e os links diretos continuam na página.
 - Sem backend próprio e sem cookie de rastreamento.
-- Qualidade garantida por scripts no `package.json`: Vitest, Playwright, checagem de acessibilidade com axe e Lighthouse.
+- Qualidade verificada por scripts no `package.json`: Vitest, Playwright, checagem de acessibilidade com axe e Lighthouse.
 - Publicação automática no GitHub Pages pelo workflow `.github/workflows/deploy.yml`; `netlify.toml` descreve um deploy alternativo na Netlify.
 
 ## Stack
@@ -69,7 +69,7 @@ Outros comandos do `package.json`: `lint`, `typecheck`, `test`, `test:e2e`, `tes
 | Página de apresentação rápida, sem CMS pago | Estrutura de conteúdo em TypeScript e build estático |
 | Landing page focada em uma oferta | Seção de serviços e formulário de contato |
 | Publicar grátis no seu domínio | Workflow de GitHub Pages ou o `netlify.toml` |
-| Site que não perde pontos de acessibilidade e performance | Scripts de Lighthouse, axe e Playwright já configurados |
+| Site com verificação de acessibilidade e performance no pipeline | Scripts de Lighthouse, axe e Playwright já configurados |
 
 ## Limites e estado atual
 
