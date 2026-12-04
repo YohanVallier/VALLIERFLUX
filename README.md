@@ -3,7 +3,7 @@
 Site de estudo para mostrar o que eu estou aprendendo.
 
 **Status:** em desenvolvimento.  
-**Quem faz:** Yohan Vallier, iniciante. O código foi escrito com o Cursor, o editor que eu uso para estudar.  
+**Quem faz:** Yohan Vallier, desenvolvedor full stack iniciante (front-end e back-end). O código foi escrito com o Cursor, o editor que eu uso para estudar.  
 **Cliente:** nenhum. Este repositório não é um case e não está à venda.
 
 Site publicado: [yohanvallier.github.io/VALLIERFLUX](https://yohanvallier.github.io/VALLIERFLUX/)
@@ -16,7 +16,9 @@ O texto que aparece no site pode listar mais áreas do que este README. A leitur
 
 ## Posicionamento
 
-Enquanto eu for iniciante, o portfólio fala de duas coisas:
+Sou desenvolvedor full stack iniciante: estudo front-end (HTML, CSS, JavaScript, TypeScript e React) e back-end (Python, FastAPI e PHP), com APIs e banco de dados. Este site é a minha prática de front-end, e as fábricas no n8n desenham aplicações full stack.
+
+Dentro desse estudo, o foco principal agora tem duas frentes:
 
 1. **Organizar e tratar dados**, principalmente planilhas.
 2. **Automatizar essa rotina com Python.**
