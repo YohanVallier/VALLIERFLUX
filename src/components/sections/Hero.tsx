@@ -1,3 +1,4 @@
+import { useEffect, useState, type CSSProperties } from 'react';
 import { ArrowDownRight, Github, Linkedin, Terminal } from 'lucide-react';
 import { brandIdentity, hero, socialLinks } from '../../content/site';
 import { Button } from '../ui/Button';
@@ -6,6 +7,15 @@ import { IconLink } from '../ui/IconLink';
 import styles from './Hero.module.css';
 
 export function Hero() {
+  const [cycle, setCycle] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => setCycle((c) => c + 1), 20_000);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <section id="inicio" className={styles.hero} aria-labelledby="inicio-title">
       <Container className={styles.layout}>
@@ -46,22 +56,24 @@ export function Hero() {
               <Terminal size={16} />
             </div>
             <div className={styles.code}>
-              <p>
+              <div key={cycle}>
+              <p style={{ '--chars': 30, '--delay': '0ms' } as CSSProperties}>
                 <span className={styles.comment}>// Uma ideia. Muitas conexões.</span>
               </p>
-              <p>
+              <p style={{ '--chars': 14, '--delay': '900ms' } as CSSProperties}>
                 <span className={styles.keyword}>const</span> flux = {'{'}
               </p>
-              <p className={styles.indent}>
+              <p className={styles.indent} style={{ '--chars': 18, '--delay': '1320ms' } as CSSProperties}>
                 code: <span className={styles.string}>'construir'</span>,
               </p>
-              <p className={styles.indent}>
+              <p className={styles.indent} style={{ '--chars': 20, '--delay': '1860ms' } as CSSProperties}>
                 data: <span className={styles.string}>'compreender'</span>,
               </p>
-              <p className={styles.indent}>
+              <p className={styles.indent} style={{ '--chars': 22, '--delay': '2460ms' } as CSSProperties}>
                 automation: <span className={styles.string}>'conectar'</span>
               </p>
-              <p>{'};'}</p>
+              <p style={{ '--chars': 2, '--delay': '3120ms' } as CSSProperties}>{'};'}</p>
+              </div>
               <div className={styles.pipeline}>
                 <span>IDEIA</span>
                 <span>→</span>
