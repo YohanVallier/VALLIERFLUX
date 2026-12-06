@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { services, servicesContent } from '../../content/services';
+import { Button } from '../ui/Button';
 import { Container } from '../ui/Container';
 import { SectionHeading } from '../ui/SectionHeading';
 import { useReveal } from '../../hooks/useReveal';
@@ -53,12 +54,22 @@ export function Services() {
             const Icon = resolveServiceIcon(service.iconId);
             return (
               <article className={styles.card} key={service.id}>
-                <span className={styles.icon}><Icon size={24} aria-hidden="true" /></span>
+                <span className={styles.icon}>
+                  <Icon size={24} aria-hidden="true" />
+                </span>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
               </article>
             );
           })}
+        </div>
+        <div className={styles.cta}>
+          <p className={styles.ctaText}>
+            Precisa de algo específico ou quer discutir um projeto? Vamos conversar.
+          </p>
+          <Button href="#contato" variant="secondary">
+            Falar sobre um serviço
+          </Button>
         </div>
       </Container>
     </section>

@@ -190,7 +190,7 @@ export async function collectRepository(
     repository.hostname !== 'github.com' ||
     repository.username ||
     repository.password ||
-    !/^\/YohanVallier\/(DataForge|AutomatedDataPipeline|BeaconOps|VALLIERFLUX)$/.test(
+    !/^\/YohanVallier\/(DataForge|AutomatedDataPipeline|BeaconOps|VALLIERFLUX|freelance_hunter|n8n-multi-agent-software-factory-data-science|n8n-multi-agent-fullstack-factory)$/.test(
       repository.pathname,
     )
   ) {

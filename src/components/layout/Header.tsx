@@ -9,7 +9,14 @@ import styles from './Header.module.css';
 const sectionIds = navigation.map(({ id }) => id);
 const desktopQuery = '(min-width: 72rem)';
 
-export function Header() {
+export interface HeaderProps {
+  /** Quando definido, os links apontam para a home nesse caminho (páginas internas). */
+  homeHref?: string;
+}
+
+export function Header({ homeHref }: HeaderProps = {}) {
+  const sectionHref = (id: SectionId) => (homeHref ? `${homeHref}#${id}` : `#${id}`);
+
   const [isOpen, setIsOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -67,12 +74,16 @@ export function Header() {
       <Container className={styles.inner}>
         <a
           className={styles.brand}
-          href="#inicio"
+          href={sectionHref('inicio')}
           onClick={() => closeAfterNavigation('inicio')}
           aria-label={`${brandIdentity.wordmark} — Início`}
         >
-          <span className={styles.symbol} aria-hidden="true">{brandIdentity.symbol}</span>
-          <span>VALLIER<span className={styles.accent}>.</span>FLUX</span>
+          <span className={styles.symbol} aria-hidden="true">
+            {brandIdentity.symbol}
+          </span>
+          <span>
+            VALLIER<span className={styles.accent}>.</span>FLUX
+          </span>
         </a>
         <button
           ref={triggerRef}
@@ -105,7 +116,7 @@ export function Header() {
             {navigation.map(({ id, label }) => (
               <li key={id}>
                 <a
-                  href={`#${id}`}
+                  href={sectionHref(id)}
                   aria-current={activeSection === id ? 'location' : undefined}
                   onClick={() => closeAfterNavigation(id)}
                 >

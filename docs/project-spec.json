@@ -98,7 +98,7 @@
     ]
   },
   "architecture": {
-    "pattern": "Frontend modular estático, orientado a conteúdo, com pré-renderização da página inicial e serviço isolado para contato.",
+    "pattern": "Frontend modular estático, orientado a conteúdo, com pré-renderização da página inicial e de estudos de caso por projeto, e serviço isolado para contato.",
     "overview": "Componentes de seção consomem conteúdo tipado e componentes visuais compartilhados. A geração de HTML ocorre no build; o navegador hidrata a aplicação e ativa menu, navegação e formulário. Informações de projetos são verificadas fora do runtime e publicadas localmente. Não haverá chamadas ao GitHub durante a navegação.",
     "components": [
       {"name":"Camada de apresentação","responsibility":"Seções, layout, componentes reutilizáveis, estados de interface e acessibilidade."},
@@ -217,8 +217,11 @@
     {"path":".github/workflows/ci.yml","purpose":"Pipeline de instalação, verificações, testes e build."},
     {"path":"public/favicon.svg","purpose":"Símbolo VF vetorial."},
     {"path":"public/og-cover.png","purpose":"Imagem social 1200 por 630 com marca, slogan e nome."},
-    {"path":"public/fonts/space-grotesk-latin.woff2","purpose":"Fonte local otimizada."},
-    {"path":"public/fonts/OFL.txt","purpose":"Licença da fonte distribuída."},
+    {"path":"scripts/generate-og.ts","purpose":"Rasteriza public/og-cover.png (1200x630) a partir de SVG determinístico; executado por npm run gen:og."},
+    {"path":"src/content/case-studies/*.mdx","purpose":"Estudos de caso em MDX, compilados no build e prerenderizados por rota."},
+    {"path":"src/content/case-studies/{index,registry}.ts","purpose":"Metadados dos estudos e carregamento dos componentes MDX."},
+    {"path":"src/components/case-study/CaseStudyPage.tsx","purpose":"Página de estudo de caso com metadados e conteúdo MDX, com CSS Module."},
+    {"path":"src/lib/routes.ts","purpose":"Parser de rotas estáticas compartilhado entre prerender e hidratação."},
     {"path":"src/main.tsx","purpose":"Hidratação da aplicação no navegador."},
     {"path":"src/App.tsx","purpose":"Composição única das seções."},
     {"path":"src/styles/tokens.css","purpose":"Cores, tipografia, espaçamento, camadas e movimento."},

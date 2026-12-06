@@ -59,7 +59,7 @@ export const contact = {
   unconfiguredNotice:
     'O envio pelo formulário ainda depende de configuração. Nenhuma mensagem será enviada por ele enquanto essa integração estiver pendente. Você pode entrar em contato por e-mail, GitHub ou LinkedIn.',
   providerNotice:
-    'Quando o envio estiver habilitado, seu nome, e-mail e mensagem serão processados pelo Formspree, um provedor externo, para atender ao seu contato. Consulte o aviso de privacidade antes de enviar.',
+    'Quando o envio estiver habilitado, seu nome, e-mail e mensagem serão processados por um provedor externo de formulários, apenas para atender ao seu contato. Consulte o aviso de privacidade antes de enviar.',
   successNotice:
     'O provedor confirmou o recebimento da mensagem para processamento. Isso não garante a entrega na caixa de e-mail.',
 };

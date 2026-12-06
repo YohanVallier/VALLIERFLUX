@@ -1,6 +1,6 @@
 @import './tokens.css';
+@import '@fontsource-variable/space-grotesk/index.css';
 
-/* Adicionar @font-face somente com o WOFF2 real e sua licença presentes. */
 *,
 *::before,
 *::after {
@@ -43,11 +43,21 @@ h4 {
   text-wrap: balance;
 }
 
-h1 { font-size: var(--text-hero); }
-h2 { font-size: var(--text-h2); }
-h3 { font-size: var(--text-xl); }
-p { margin: 0 0 var(--space-4); }
-p:last-child { margin-bottom: 0; }
+h1 {
+  font-size: var(--text-hero);
+}
+h2 {
+  font-size: var(--text-h2);
+}
+h3 {
+  font-size: var(--text-xl);
+}
+p {
+  margin: 0 0 var(--space-4);
+}
+p:last-child {
+  margin-bottom: 0;
+}
 
 img,
 svg,
@@ -76,16 +86,24 @@ select {
   -webkit-tap-highlight-color: transparent;
 }
 
-button { cursor: pointer; }
-button:disabled { cursor: not-allowed; }
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
 a {
   color: var(--color-primary-light);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 0.08em;
 }
 
-a:hover { text-decoration-thickness: 0.14em; }
-a:active { color: var(--color-text); }
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+a:active {
+  color: var(--color-text);
+}
 
 :focus-visible {
   outline: 3px solid var(--color-focus);
@@ -174,7 +192,9 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 
   *,
   *::before,

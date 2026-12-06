@@ -3,7 +3,6 @@ import type { ContactPayload } from '../../lib/contactValidation';
 import {
   type ContactSubmitStatus,
   isContactConfigured,
-  isValidContactEndpoint,
   submitContactForm,
 } from '../../services/contact';
 import { Button } from '../ui/Button';
@@ -14,10 +13,8 @@ export interface ContactFormProps {
   endpoint?: string | undefined;
 }
 
-export function ContactForm({
-  endpoint,
-  configured = (endpoint ? isValidContactEndpoint(endpoint) : false) || isContactConfigured(),
-}: ContactFormProps) {
+export function ContactForm({ endpoint, configured }: ContactFormProps) {
+  const isEnabled = configured ?? isContactConfigured(endpoint);
   const baseId = useId();
   const nameId = `${baseId}-name`;
   const emailId = `${baseId}-email`;
@@ -31,9 +28,7 @@ export function ContactForm({
     message: '',
     company: '',
   });
-  const [fieldErrors, setFieldErrors] = useState<
-    Partial<Record<keyof ContactPayload, string>>
-  >({});
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ContactPayload, string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<ContactSubmitStatus | null>(null);
   const [feedback, setFeedback] = useState<string>('');
@@ -52,7 +47,7 @@ export function ContactForm({
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!configured || submitting) return;
+    if (!isEnabled || submitting) return;
 
     setSubmitting(true);
     setFeedback('');
@@ -74,8 +69,13 @@ export function ContactForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate aria-describedby={statusId} className={styles.form}>
-      {!configured && (
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      aria-describedby={statusId}
+      className={`${styles.form} ${isEnabled ? '' : styles.formDisabled}`.trim()}
+    >
+      {!isEnabled && (
         <div role="status" className={styles.notice}>
           Envio pelo formulário desativado neste ambiente (endpoint não configurado). Nenhuma
           mensagem será enviada enquanto a integração estiver pendente. Use os canais diretos ao
@@ -165,12 +165,13 @@ export function ContactForm({
       </div>
 
       <p className={styles.privacy}>
-        Quando o envio estiver habilitado, seu nome, e-mail e mensagem serão processados via
-        Formspree apenas para resposta ao contato (veja <code>docs/privacy.md</code>).
+        Quando o envio estiver habilitado, seu nome, e-mail e mensagem serão processados pelo
+        provedor de formulários configurado (Formspree ou Web3Forms) apenas para resposta ao contato
+        (veja <code>docs/privacy.md</code>).
       </p>
 
       <div className={styles.actions}>
-        <Button type="submit" disabled={!configured || submitting}>
+        <Button type="submit" disabled={!isEnabled || submitting}>
           {submitting ? 'Enviando...' : 'Enviar mensagem'}
         </Button>
       </div>

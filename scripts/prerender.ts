@@ -1,6 +1,8 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { caseStudies } from '../src/content/case-studies';
+import { seo } from '../src/content/site';
 
 function resolveValidSiteUrl(raw: string | undefined): string | null {
   const trimmed = raw?.trim();
@@ -29,6 +31,36 @@ function resolveBasePath(raw: string | undefined): string {
   return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function setMetaTag(
+  html: string,
+  attribute: 'name' | 'property',
+  key: string,
+  value: string,
+): string {
+  const pattern = new RegExp(`<meta\\s+${attribute}="${key}"\\s+content="[^"]*"`);
+  if (!pattern.test(html)) {
+    throw new Error(`Meta tag ausente no template: ${attribute}="${key}"`);
+  }
+  return html.replace(pattern, `<meta ${attribute}="${key}" content="${escapeHtml(value)}"`);
+}
+
+interface PrerenderPage {
+  /** Caminho relativo dentro do site, sempre iniciando e terminando com "/". */
+  path: string;
+  outputFile: string;
+  title: string;
+  description: string;
+  ogType: 'website' | 'article';
+}
+
 async function prerender(): Promise<void> {
   const rootDir = process.cwd();
   const distDir = resolve(rootDir, 'dist');
@@ -47,59 +79,101 @@ async function prerender(): Promise<void> {
   // O bundle SSR já foi compilado pelo Vite (CSS Modules viram objetos JS),
   // então o Node consegue importá-lo sem tentar ler arquivos .css.
   const { render } = (await import(pathToFileURL(serverEntryPath).href)) as {
-    render: () => string;
+    render: (pathname?: string) => string;
   };
 
-  const appHtml = render();
-  if (!appHtml.trim()) {
-    throw new Error('Renderização SSR retornou HTML vazio.');
-  }
-
-  let html = readFileSync(templatePath, 'utf8');
-  html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
-
+  const template = readFileSync(templatePath, 'utf8');
   const siteUrl = resolveValidSiteUrl(process.env.VITE_SITE_URL);
   const basePath = resolveBasePath(process.env.VITE_BASE_PATH);
   const hasOgCover = existsSync(resolve(rootDir, 'public/og-cover.png'));
   const imageFile = hasOgCover ? 'og-cover.png' : 'favicon.svg';
   const imageUrl = siteUrl ? `${siteUrl}/${imageFile}` : `${basePath}${imageFile}`;
 
-  html = html.replace(
-    /<meta property="og:image" content="[^"]*" data-prerender="og-image" \/>/,
-    `<meta property="og:image" content="${imageUrl}" data-prerender="og-image" />`,
-  );
-  html = html.replace(
-    /<meta name="twitter:image" content="[^"]*" data-prerender="twitter-image" \/>/,
-    `<meta name="twitter:image" content="${imageUrl}" data-prerender="twitter-image" />`,
-  );
+  const pages: PrerenderPage[] = [
+    {
+      path: '/',
+      outputFile: 'index.html',
+      title: seo.title,
+      description: seo.description,
+      ogType: 'website',
+    },
+    ...caseStudies.map((study) => ({
+      path: `/projetos/${study.id}/`,
+      outputFile: `projetos/${study.id}/index.html`,
+      title: `${study.title} | VALLIER FLUX`,
+      description: study.description,
+      ogType: 'article' as const,
+    })),
+  ];
+
+  const publishedUrls: string[] = [];
+  let homeHtml = '';
+
+  for (const page of pages) {
+    const routePath = `${basePath}${page.path.replace(/^\//, '')}`;
+    const appHtml = render(routePath);
+    if (!appHtml.trim()) {
+      throw new Error(`Renderização SSR retornou HTML vazio para ${page.path}.`);
+    }
+
+    let html = template.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+
+    html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(page.title)}</title>`);
+    html = setMetaTag(html, 'name', 'description', page.description);
+    html = setMetaTag(html, 'property', 'og:title', page.title);
+    html = setMetaTag(html, 'property', 'og:description', page.description);
+    html = setMetaTag(html, 'name', 'twitter:title', page.title);
+    html = setMetaTag(html, 'name', 'twitter:description', page.description);
+    html = setMetaTag(html, 'property', 'og:type', page.ogType);
+    html = setMetaTag(html, 'property', 'og:image', imageUrl);
+    html = setMetaTag(html, 'name', 'twitter:image', imageUrl);
+    // Páginas internas ficam em subdiretórios: o caminho relativo do favicon quebraria.
+    html = html.replace('href="./favicon.svg"', `href="${basePath}favicon.svg"`);
+
+    if (siteUrl) {
+      const canonicalUrl = `${siteUrl}${page.path}`;
+      publishedUrls.push(canonicalUrl);
+      html = html.replace(
+        /<meta name="robots" content="[^"]*" data-prerender="robots" \/>/,
+        '<meta name="robots" content="index, follow" data-prerender="robots" />',
+      );
+      html = html.replace(
+        '  </head>',
+        `    <link rel="canonical" href="${canonicalUrl}" />\n    <meta property="og:url" content="${canonicalUrl}" />\n  </head>`,
+      );
+    }
+
+    const outputPath = resolve(distDir, page.outputFile);
+    mkdirSync(dirname(outputPath), { recursive: true });
+    writeFileSync(outputPath, html, 'utf8');
+
+    if (page.outputFile === 'index.html') homeHtml = html;
+  }
+
+  if (!homeHtml) {
+    throw new Error('A página inicial não foi gerada.');
+  }
 
   if (siteUrl) {
-    html = html.replace(
-      /<meta name="robots" content="[^"]*" data-prerender="robots" \/>/,
-      '<meta name="robots" content="index, follow" data-prerender="robots" />',
-    );
-    const canonicalUrl = `${siteUrl}/`;
-    const canonicalTags = `    <link rel="canonical" href="${canonicalUrl}" />\n    <meta property="og:url" content="${canonicalUrl}" />\n  </head>`;
-    html = html.replace('  </head>', canonicalTags);
-
     writeFileSync(
       resolve(distDir, 'robots.txt'),
       `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`,
       'utf8',
     );
+    const entries = publishedUrls.map((url) => `  <url><loc>${url}</loc></url>`).join('\n');
     writeFileSync(
       resolve(distDir, 'sitemap.xml'),
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${canonicalUrl}</loc></url>\n</urlset>\n`,
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`,
       'utf8',
     );
   }
 
-  writeFileSync(templatePath, html, 'utf8');
   console.log(
     JSON.stringify({
       event: 'prerender',
       level: 'info',
       result: 'success',
+      routes: pages.length,
       indexable: Boolean(siteUrl),
       ogImageFallback: !hasOgCover,
     }),

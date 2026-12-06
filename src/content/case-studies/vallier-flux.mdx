@@ -1,0 +1,79 @@
+## O problema
+
+Um portfólio para público de desenvolvimento web precisa provar três coisas ao mesmo tempo: que o autor escreve código que outras pessoas conseguem ler, que entende performance e acessibilidade, e que o site não depende de mágica de framework para funcionar.
+
+A decisão inicial foi não usar Next.js. O site é uma página estática com conteúdo tipado local, e trocar isso por um runtime de servidor adicionaria superfície sem resolver nenhum problema real.
+
+## Como o HTML é gerado
+
+O build tem cinco etapas, todas obrigatórias:
+
+```text
+tsc --noEmit                 # tipos
+check:content                # conteúdo e documentação obrigatórios
+vite build                   # bundle do cliente
+vite build --ssr             # entrada de renderização
+tsx scripts/prerender.ts     # HTML final por rota
+```
+
+`entry-server.ts` renderiza a árvore React com `renderToString`. O script de prerender injeta o HTML em `dist/index.html`, gera uma cópia por estudo de caso em `dist/projetos/<id>/index.html` e ajusta título, descrição, `canonical`, `og:url` e a imagem social por rota.
+
+O cliente hidrata o mesmo componente que o servidor renderizou. Não há rota resolvida por JavaScript antes do primeiro paint: o HTML distribuído já contém o conteúdo.
+
+## Roteamento sem biblioteca de rotas
+
+Com quatro páginas estáticas, um roteador completo é peso morto. `parseRoute` remove a base pública (`/` ou `/VALLIERFLUX/`), normaliza `index.html` e reconhece apenas `/projetos/<id>/`:
+
+```ts
+const segments = path.split('/').filter(Boolean);
+if (segments.length === 2 && segments[0] === 'projetos') {
+  const projectId = segments[1];
+  if (projectId && caseStudyIds.has(projectId)) return { kind: 'project', projectId };
+}
+return homeRoute;
+```
+
+O mesmo parser roda no prerender e no navegador. É a garantia de que a página prerenderizada e a versão hidratada concordam — o requisito para não haver mismatch.
+
+## Design system em tokens
+
+Cores, espaçamento, tipografia e movimento são variáveis CSS em `src/styles/tokens.css`. Componentes usam CSS Modules. A fonte Space Grotesk é servida localmente em WOFF2 variável, com `font-display: swap` — nenhuma requisição de fonte para terceiros.
+
+Essa escolha tem uma consequência prática: o site funciona com CSP restritiva (`default-src 'self'`), sem `unsafe-inline` em scripts e sem domínio externo liberado para fontes.
+
+## Acessibilidade como requisito de build
+
+- Contraste medido, não presumido.
+- Foco visível de 3 px, nunca removido.
+- `prefers-reduced-motion` neutraliza animações e `scroll-behavior`.
+- Alvos de interação com pelo menos 44 px.
+- Link de pular para o conteúdo, menu mobile com `inert` e retorno de foco.
+- Testes automatizados com `axe-core` em cinco larguras e três navegadores.
+
+Nenhuma dessas verificações é opcional: o pipeline falha se o teste de acessibilidade falhar.
+
+## O que cada portão impede
+
+| Portão                   | Impede                                |
+| ------------------------ | ------------------------------------- |
+| `tsc --noEmit` estrito   | Contrato de conteúdo divergente       |
+| `check:content`          | Conteúdo sem proveniência documentada |
+| ESLint sem avisos        | Código morto e dependências frouxas   |
+| Vitest + Testing Library | Regressão em validação e navegação    |
+| Playwright + axe         | Regressão de acessibilidade e SEO     |
+| Lighthouse CI            | Degradação de performance             |
+
+## Limites
+
+O conteúdo é local, então atualizar exige commit e deploy — não há CMS. O site é uma página com páginas de estudo de caso, não um blog com busca. O formulário de contato depende de configuração explícita de endpoint; sem ela, permanece desabilitado em vez de simular envio.
+
+## Próximos passos
+
+1. Versão em inglês com rotas próprias e `hreflang`.
+2. Demos executáveis de recortes dos projetos de dados.
+3. Busca estática e RSS se o volume de textos justificar.
+
+## Links
+
+- [Código no GitHub](https://github.com/YohanVallier/VALLIERFLUX)
+- [DataForge](https://github.com/YohanVallier/DataForge) · [BeaconOps](https://github.com/YohanVallier/BeaconOps)

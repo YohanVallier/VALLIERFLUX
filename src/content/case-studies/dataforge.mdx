@@ -1,0 +1,65 @@
+## O problema
+
+Projetos de Ciência de Dados raramente falham por falta de modelo. Falham porque o código de leitura, limpeza, treino e gráfico vive no mesmo notebook, repetido em cada experimento. Quando o dataset muda, ninguém sabe qual célula ainda é verdadeira.
+
+O DataForge nasceu como um framework modular em Python para transformar esse ciclo em blocos reutilizáveis: manipulação tabular, pipelines ETL, modelagem, visualização e uma CLI. A meta não era criar mais uma biblioteca de machine learning — era definir **onde cada responsabilidade mora**.
+
+## Restrições que definiram o desenho
+
+- Execução local, instalável com `pip install -e .`, sem serviço externo obrigatório.
+- Nenhuma credencial no código: configuração por variáveis de ambiente.
+- Compatibilidade com Python 3.10, 3.11 e 3.12 verificada em CI.
+- Erros precisam ser observáveis em log, não em `print` espalhado.
+- Cada etapa do pipeline deve ser testável isoladamente, sem baixar dados reais.
+
+## Arquitetura
+
+```text
+src/data_science_portfolio/
+├── core/           # tipos e contratos compartilhados
+├── services/       # ETL, modelagem, leitura/escrita
+├── visualization/  # gráficos estáticos e interativos
+├── utils/          # logging, validação, formatação
+└── config/         # configuração imutável via ambiente
+```
+
+A regra que sustenta a árvore é simples: `services` não importa `visualization`, e nada importa a CLI. Isso permite usar o pacote como biblioteca e manter a CLI como uma casca fina.
+
+## Decisões técnicas
+
+### Configuração imutável em vez de dicionário global
+
+`@dataclass(frozen=True)` para as configurações carregadas do ambiente. O ganho aparece cedo: qualquer tentativa de mutar configuração em tempo de execução falha na hora, em vez de produzir um resultado que depende da ordem de execução das células.
+
+### Log estruturado no lugar de `print`
+
+Cada execução registra etapa, duração e contagem de linhas. Um pipeline que "funcionou" sem registrar quantas linhas descartou não é auditável.
+
+### ETL encadeável
+
+As etapas `extract`, `transform` e `load` são objetos componíveis, com suporte a etapas customizadas, entre CSV, Parquet e bancos SQL via SQLAlchemy. O encadeamento foi preferido a uma função monolítica porque permite testar cada estágio com DataFrames pequenos.
+
+### Vetorização obrigatória
+
+Nada de `iterrows()`. A normalização de colunas, datas e valores monetários é feita por operações vetorizadas do Pandas, o que também mantém o custo previsível quando o volume cresce.
+
+## Testes e CI
+
+A matriz roda `pytest` em três versões do Python no GitHub Actions. Os testes cobrem:
+
+- leitura de CSV e Parquet com colunas divergentes;
+- as seis estratégias de tratamento de valores ausentes;
+- validação cruzada k-fold na avaliação de modelos;
+- encadeamento de ETL com etapa customizada;
+- geração de gráficos em backend não interativo.
+
+Testar o backend de visualização importa mais do que parece: `Matplotlib` falha silenciosamente em ambiente sem display se o backend não estiver fixado.
+
+## Resultados e limites
+
+O DataForge é um projeto de estudo em desenvolvimento (`v0.1.0`). Ele não tem publicação em PyPI nem uso em produção. O que ele demonstra é a separação de responsabilidades e a disciplina de teste — não um benchmark de performance.
+
+## Links
+
+- [Código no GitHub](https://github.com/YohanVallier/DataForge)
+- [AutomatedDataPipeline](https://github.com/YohanVallier/AutomatedDataPipeline) — o mesmo rigor aplicado a um problema de negócio.

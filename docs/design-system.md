@@ -4,14 +4,16 @@
 
 Implementação textual parcial. Não houve execução de comandos, instalação, navegador, rasterização, download de fonte, medição automatizada ou teste visual neste ambiente. A presença dos arquivos nesta resposta não é evidência de execução no repositório.
 
-Pendências que impedem concluir T04:
+Resolvido desde a versão atual:
 
-- Adquirir Space Grotesk variável em WOFF2 latino e a licença OFL correspondente à distribuição efetivamente obtida.
-- Criar e inspecionar `public/og-cover.png`, PNG real de 1200 × 630 px.
+- Space Grotesk variável é servida localmente em WOFF2 via `@fontsource-variable/space-grotesk` (licença OFL preservada no pacote instalado), sem requisição a provedores externos no navegador.
+- `public/og-cover.png` existe como PNG real de 1200 × 630 px, gerado por `npm run gen:og` (`scripts/generate-og.ts`).
+
+Pendências que ainda impedem concluir T04:
 - Substituir a construção geométrica React por asset oficial ou Simple Icons com proveniência, conforme a arquitetura; completar o conjunto selecionado de ícones oficiais. O fallback genérico é deliberadamente identificável como genérico.
-- Executar os testes e a inspeção de contraste nas combinações renderizadas.
+- Executar a inspeção de contraste nas combinações renderizadas, além da matriz já coberta por axe no build composto.
 
-Não foram criados arquivos binários fictícios, conteúdo base64 em caminhos WOFF2/PNG ou licença de fonte sem distribuição correspondente. A fonte de sistema mantém a interface utilizável até a aquisição. Nenhuma mudança arquitetural foi aplicada para tornar esse fallback definitivo.
+A capa social é vetorial na origem e rasterizada no mesmo build local que gera `public/og-cover.png`; para alterar a arte, edite o SVG em `scripts/generate-og.ts` e execute `npm run gen:og`.
 
 ## Identidade
 
@@ -27,19 +29,7 @@ Importar `src/styles/global.css` uma única vez no ponto de entrada da aplicaç�
 
 O trabalho de composição deverá inserir o favicon no HTML ou pipeline de metadados: `<link rel="icon" type="image/svg+xml" href="/favicon.svg">`. O template não foi modificado porque não pertence aos arquivos autorizados desta tarefa.
 
-Quando fonte e licença estiverem disponíveis, adicionar ao global:
-
-```css
-@font-face {
-  font-family: 'Space Grotesk';
-  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-}
-```
-
-Confirmar antes que o arquivo adquirido realmente oferece esse intervalo de pesos e cobre os caracteres portugueses usados. Não fazer requisições a provedores de fontes no navegador.
+A fonte é carregada pelo `@import` de `@fontsource-variable/space-grotesk/index.css` em `src/styles/global.css`. Os WOFF2 variáveis (peso 300–700) são emitidos em `dist/assets/` e servidos pela própria origem; o token `--font-heading` aponta para a família `Space Grotesk Variable`. Não fazer requisições a provedores de fontes no navegador.
 
 ## Tokens e composição
 

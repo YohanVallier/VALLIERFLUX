@@ -54,7 +54,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Architecture & Privacy Notice:** This application is **100% static** with no custom backend, database, or tracking cookies. All portfolio content lives in typed TypeScript modules (`src/content/`), `scripts/prerender.ts` outputs semantic HTML at build time, and the contact form remains safely disabled (`unconfigured` state) with direct channels active until a valid `VITE_CONTACT_ENDPOINT` (Formspree) is configured.
+> **Architecture & Privacy Notice:** This application is **100% static** with no custom backend, database, or tracking cookies. All portfolio content lives in typed TypeScript modules (`src/content/`), `scripts/prerender.ts` outputs semantic HTML at build time, and the contact form remains safely disabled (`unconfigured` state) with direct channels active until a valid `VITE_CONTACT_ENDPOINT` (Web3Forms or Formspree) is configured.
 
 <a id="en-preview"></a>
 
@@ -118,7 +118,7 @@
 | Layer | Technologies |
 | --- | --- |
 | **Frontend** | `React 19` · `TypeScript 5.9 (strict)` · `Vite 7` · `CSS Modules` · `Lucide React` |
-| **Optional Contact** | `Formspree` (`POST` JSON over HTTPS) |
+| **Optional Contact** | `Web3Forms` (250/month, free) · `Formspree` (50/month, free) — `POST` JSON over HTTPS |
 | **Testing & Quality** | `Vitest` · `React Testing Library` · `Playwright` · `@axe-core/playwright` · `Lighthouse CI` · `ESLint` · `Prettier` |
 | **CI/CD & Hosting** | `GitHub Actions` (QA + GitHub Pages deploy) · `Netlify` (`netlify.toml`) |
 
@@ -180,7 +180,7 @@ npm run preview
 </table>
 
 <details>
-<summary><strong>📜 View All 15 Available npm Scripts (Click to expand)</strong></summary>
+<summary><strong>📜 View All 16 Available npm Scripts (Click to expand)</strong></summary>
 
 <br/>
 
@@ -197,6 +197,7 @@ npm run preview
 | `npm run test:a11y` | Run Playwright + axe-core accessibility tests. |
 | `npm run audit:lighthouse` | Run Lighthouse CI audit against `dist/`. |
 | `npm run check:content` | Validate local content and required documentation files. |
+| `npm run gen:og` | Regenerate the 1200×630 `public/og-cover.png` social card from `scripts/generate-og.ts`. |
 | `npm run verify:projects` | Query public GitHub repository metadata for human review. |
 | `npm run check:spec` | Validate `docs/project-spec.json` syntax. |
 | `npm run format:check` | Check Prettier formatting without modifying files. |
@@ -214,7 +215,8 @@ Copy `.env.example` to `.env.local` for local development. For hosting or CI, co
 | --- | --- |
 | `VITE_BASE_PATH` | Application base path (default: `/`). Use `/VALLIERFLUX/` for GitHub Pages project deployments. |
 | `VITE_SITE_URL` | Final public HTTPS URL (e.g., `https://yourdomain.com`). When empty, builds stay `noindex, nofollow` with no `canonical`, `og:url`, or `sitemap.xml`. |
-| `VITE_CONTACT_ENDPOINT` | Optional public Formspree endpoint (`https://formspree.io/f/{id}`). When empty, inputs stay editable with a persistent notice and disabled submit button. |
+| `VITE_CONTACT_ENDPOINT` | Optional public form endpoint: `https://api.web3forms.com/submit` (Web3Forms) or `https://formspree.io/f/{id}` (Formspree). When empty, inputs stay editable with a persistent notice and disabled submit button. |
+| `VITE_CONTACT_ACCESS_KEY` | Public Web3Forms access key (an alias for the destination inbox, not a secret). Required only when the endpoint is Web3Forms. |
 
 > [!WARNING]
 > **Security Note:** Every `VITE_` variable is embedded into the public client bundle. Never store GitHub tokens, passwords, private keys, or SMTP credentials in `VITE_` variables.
@@ -238,7 +240,7 @@ VALLIERFLUX/
 │   ├── content/            # Typed local content (site, profile, skills, services, projects)
 │   ├── hooks/              # useActiveSection and useReveal
 │   ├── lib/                # Pure form and content validation rules
-│   ├── services/           # Isolated Formspree HTTP client
+│   ├── services/           # Isolated form-delivery HTTP client (Web3Forms / Formspree)
 │   ├── styles/             # Design tokens and global styles
 │   └── types/              # Shared TypeScript contracts
 └── tests/                  # Unit, component, and E2E tests (Playwright + axe)
@@ -268,14 +270,13 @@ VALLIERFLUX/
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4>✉️ Enabling Formspree</h4>
+      <h4>✉️ Enabling free delivery</h4>
       <p>When <code>VITE_CONTACT_ENDPOINT</code> is empty, the form stays editable with a persistent notice, disables submit, and fires zero network requests while direct links remain active.</p>
       <ol>
-        <li>Create a Formspree form and confirm the recipient address.</li>
-        <li>Enable spam protection and rate limits in Formspree.</li>
-        <li>Review the privacy notice in <code>docs/privacy.md</code>.</li>
-        <li>Set <code>VITE_CONTACT_ENDPOINT=https://formspree.io/f/{id}</code> and rebuild.</li>
-        <li>Run a controlled end-to-end test before going live.</li>
+        <li><strong>Web3Forms (recommended, 250/month, no account):</strong> enter your e-mail at <code>web3forms.com</code>, copy the access key received by e-mail.</li>
+        <li>Set <code>VITE_CONTACT_ENDPOINT=https://api.web3forms.com/submit</code> and <code>VITE_CONTACT_ACCESS_KEY=&lt;key&gt;</code>.</li>
+        <li><strong>Formspree alternative (50/month):</strong> create a form, then set <code>VITE_CONTACT_ENDPOINT=https://formspree.io/f/{id}</code>.</li>
+        <li>Review the privacy notice in <code>docs/privacy.md</code>, rebuild and run one controlled real submission.</li>
       </ol>
     </td>
     <td width="50%" valign="top">
@@ -340,7 +341,7 @@ O **VALLIER.FLUX** foi desenvolvido com identidade visual própria em preto e ro
 </div>
 
 > [!IMPORTANT]
-> **Arquitetura e Privacidade:** Esta aplicação é **100% estática**, sem backend próprio, banco de dados ou cookies de rastreamento. Todo o conteúdo reside em módulos TypeScript tipados (`src/content/`), `scripts/prerender.ts` gera HTML semântico no momento do build e o formulário permanece desabilitado de forma segura (`unconfigured`) com canais diretos ativos até que um `VITE_CONTACT_ENDPOINT` (Formspree) válido seja configurado.
+> **Arquitetura e Privacidade:** Esta aplicação é **100% estática**, sem backend próprio, banco de dados ou cookies de rastreamento. Todo o conteúdo reside em módulos TypeScript tipados (`src/content/`), `scripts/prerender.ts` gera HTML semântico no momento do build e o formulário permanece desabilitado de forma segura (`unconfigured`) com canais diretos ativos até que um `VITE_CONTACT_ENDPOINT` (Web3Forms ou Formspree) válido seja configurado.
 
 <a id="pt-preview"></a>
 
@@ -404,7 +405,7 @@ O **VALLIER.FLUX** foi desenvolvido com identidade visual própria em preto e ro
 | Camada | Tecnologias |
 | --- | --- |
 | **Interface** | `React 19` · `TypeScript 5.9 (strict)` · `Vite 7` · `CSS Modules` · `Lucide React` |
-| **Contato (opcional)** | `Formspree` (`POST` JSON via HTTPS) |
+| **Contato (opcional)** | `Web3Forms` (250/mês, grátis) · `Formspree` (50/mês, grátis) — `POST` JSON via HTTPS |
 | **Testes e Qualidade** | `Vitest` · `React Testing Library` · `Playwright` · `@axe-core/playwright` · `Lighthouse CI` · `ESLint` · `Prettier` |
 | **CI/CD e Hospedagem** | `GitHub Actions` (qualidade + deploy no GitHub Pages) · `Netlify` (`netlify.toml`) |
 
@@ -466,7 +467,7 @@ npm run preview
 </table>
 
 <details>
-<summary><strong>📜 Ver Todos os 15 Comandos npm Disponíveis (Clique para expandir)</strong></summary>
+<summary><strong>📜 Ver Todos os 16 Comandos npm Disponíveis (Clique para expandir)</strong></summary>
 
 <br/>
 
@@ -483,6 +484,7 @@ npm run preview
 | `npm run test:a11y` | Executar os testes E2E de acessibilidade com axe-core. |
 | `npm run audit:lighthouse` | Executar auditoria com Lighthouse CI. |
 | `npm run check:content` | Validar integridade do conteúdo e arquivos obrigatórios. |
+| `npm run gen:og` | Regerar a capa social 1200×630 em `public/og-cover.png` a partir de `scripts/generate-og.ts`. |
 | `npm run verify:projects` | Consultar metadados públicos de repositórios no GitHub para revisão humana. |
 | `npm run check:spec` | Verificar se `docs/project-spec.json` contém JSON válido. |
 | `npm run format:check` | Conferir formatação Prettier sem alterar arquivos. |
@@ -500,7 +502,8 @@ Copie `.env.example` para `.env.local` no desenvolvimento local. Na hospedagem o
 | --- | --- |
 | `VITE_BASE_PATH` | Caminho base da aplicação (padrão: `/`). Para GitHub Pages em repositório de projeto, use `/VALLIERFLUX/`. |
 | `VITE_SITE_URL` | URL HTTPS pública definitiva (ex.: `https://seudominio.com`). Quando vazia, o build permanece `noindex, nofollow` e não emite `canonical`, `og:url` ou `sitemap.xml`. |
-| `VITE_CONTACT_ENDPOINT` | Endpoint público opcional no formato `https://formspree.io/f/{id}`. Quando vazio, o formulário permanece visível e editável, com aviso persistente e botão de envio desabilitado. |
+| `VITE_CONTACT_ENDPOINT` | Endpoint público opcional: `https://api.web3forms.com/submit` (Web3Forms) ou `https://formspree.io/f/{id}` (Formspree). Quando vazio, o formulário permanece visível e editável, com aviso persistente e botão de envio desabilitado. |
+| `VITE_CONTACT_ACCESS_KEY` | Chave pública do Web3Forms (alias do e-mail de destino, não é segredo). Necessária apenas quando o endpoint é o Web3Forms. |
 
 > [!WARNING]
 > **Atenção:** Toda variável com prefixo `VITE_` é incorporada ao bundle público do navegador. Nunca coloque tokens do GitHub, senhas, chaves privadas ou credenciais SMTP em variáveis `VITE_`.
@@ -524,7 +527,7 @@ VALLIERFLUX/
 │   ├── content/            # Dados tipados (site, profile, skills, services, projects)
 │   ├── hooks/              # useActiveSection e useReveal
 │   ├── lib/                # Validações puras de formulário e conteúdo
-│   ├── services/           # Integração HTTP isolada com Formspree
+│   ├── services/           # Integração HTTP isolada de envio (Web3Forms / Formspree)
 │   ├── styles/             # Design tokens e estilos globais
 │   └── types/              # Contratos TypeScript compartilhados
 └── tests/                  # Testes unitários, de componentes e E2E (Playwright + axe)
@@ -554,14 +557,13 @@ VALLIERFLUX/
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4>✉️ Habilitando o Formspree</h4>
+      <h4>✉️ Habilitando o envio gratuito</h4>
       <p>Sem <code>VITE_CONTACT_ENDPOINT</code> configurado, o formulário mantém os campos editáveis com aviso persistente, desabilita o envio e não realiza chamadas de rede, mantendo os canais diretos ativos.</p>
       <ol>
-        <li>Crie o formulário na conta Formspree e valide o destinatário.</li>
-        <li>Ative proteções antispam e limites no painel do provedor.</li>
-        <li>Revise a política de privacidade em <code>docs/privacy.md</code>.</li>
-        <li>Defina <code>VITE_CONTACT_ENDPOINT=https://formspree.io/f/{id}</code> e gere um novo build.</li>
-        <li>Realize um envio real controlado para confirmar a entrega.</li>
+        <li><strong>Web3Forms (recomendado, 250/mês, sem conta):</strong> informe seu e-mail em <code>web3forms.com</code> e copie a chave recebida por e-mail.</li>
+        <li>Defina <code>VITE_CONTACT_ENDPOINT=https://api.web3forms.com/submit</code> e <code>VITE_CONTACT_ACCESS_KEY=&lt;chave&gt;</code>.</li>
+        <li><strong>Alternativa Formspree (50/mês):</strong> crie o formulário e defina <code>VITE_CONTACT_ENDPOINT=https://formspree.io/f/{id}</code>.</li>
+        <li>Revise a política em <code>docs/privacy.md</code>, gere um novo build e faça um envio real controlado.</li>
       </ol>
     </td>
     <td width="50%" valign="top">

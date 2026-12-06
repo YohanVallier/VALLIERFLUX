@@ -1,0 +1,74 @@
+## O problema
+
+Consolidar planilhas de várias filiais era uma tarefa manual de cerca de oito horas por semana. Cada arquivo chegava com nomes de colunas diferentes, datas como texto, valores monetários com símbolo e grafias distintas para a mesma filial. O resultado dependia de quem executava a consolidação.
+
+O objetivo do AutomatedDataPipeline era substituir esse processo por uma execução única, auditável e tolerante a falhas — sem transformar a planilha de origem em pré-requisito rígido.
+
+## Restrições que definiram o desenho
+
+- Os arquivos chegam sujos: não é possível exigir um formato único de quem exporta.
+- Uma planilha corrompida não pode derrubar o lote inteiro.
+- Toda transformação precisa ser rastreável: o relatório final tem de explicar o que foi descartado e por quê.
+- Execução local, por CLI, sem servidor.
+
+## Arquitetura do fluxo
+
+```text
+entrada/*.xlsx, *.csv
+        │
+        ▼
+varredura + detecção de delimitador e encoding
+        │
+        ▼
+normalização de colunas, datas e moeda
+        │
+        ▼
+tratamento de ausentes (descarte crítico ou preenchimento)
+        │
+        ▼
+consolidação vetorizada
+        │
+        ▼
+relatório.xlsx (Consolidated, SalesByBranch, CriticalStock)
+        + logs/execution.log
+```
+
+## Decisões técnicas
+
+### Detecção de encoding com fallback
+
+Leitura tenta UTF-8, UTF-8-SIG e Latin-1, nessa ordem. Tentar decodificar é mais barato do que pedir ao usuário para reexportar o arquivo. O delimitador é detectado em vez de assumido.
+
+### Mapeamento de sinônimos por coluna
+
+Em vez de exigir `valor_total`, o pipeline aceita um conjunto de nomes equivalentes e normaliza tudo para `snake_case` sem acentos. Isso concentra a fragilidade em um único ponto de configuração, não espalhada por `if` no código.
+
+### Vetorização sem `iterrows()`
+
+A consolidação inteira usa operações de DataFrame. `iterrows()` foi descartado por duas razões: custo linear com overhead de objeto por linha e perda das dtypes na iteração.
+
+### Falha por arquivo, não por lote
+
+Com `CONTINUE_ON_ERROR`, um arquivo inválido é registrado e o restante segue. O log rotativo (`RotatingFileHandler`) guarda o motivo por arquivo. O relatório final só é gerado com o que passou na validação — e o log diz o que ficou de fora.
+
+## Tabela de trade-offs
+
+| Decisão              | Ganho                             | Custo aceito                           |
+| -------------------- | --------------------------------- | -------------------------------------- |
+| Fallback de encoding | Menos retrabalho manual           | Três tentativas de leitura por arquivo |
+| Sinônimos de coluna  | Robustez a exportações diferentes | Configuração extra a manter            |
+| `CONTINUE_ON_ERROR`  | Lote não para por um arquivo      | Falhas exigem leitura do log           |
+| Sem `iterrows()`     | Performance previsível            | Código menos literal para quem lê      |
+
+## Qualidade
+
+`mypy` em modo estrito, `ruff` para lint e `pytest` para os casos de normalização, ausência de valores e consolidação — todos no GitHub Actions. Os testes montam DataFrames sintéticos; nenhum dado real de empresa está no repositório.
+
+## Resultados e limites
+
+A automação substitui a consolidação manual descrita no cenário original. Não há medição pública de tempo de execução nem volume de dados de produção: o projeto foi construído sobre um cenário de estudo, e os números de economia descrevem o processo, não uma auditoria.
+
+## Links
+
+- [Código no GitHub](https://github.com/YohanVallier/AutomatedDataPipeline)
+- [DataForge](https://github.com/YohanVallier/DataForge) — a base modular que inspirou a separação em etapas.

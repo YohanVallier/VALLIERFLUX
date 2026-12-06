@@ -3,6 +3,16 @@
   gap: var(--space-5);
 }
 
+.formDisabled {
+  opacity: 0.85;
+}
+
+.formDisabled input,
+.formDisabled textarea {
+  background: var(--color-disabled-background);
+  color: var(--color-disabled-text);
+}
+
 .notice {
   padding: var(--space-4);
   border: 1px solid var(--color-primary);

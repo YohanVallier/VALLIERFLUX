@@ -16,6 +16,9 @@ export function Experience() {
           title={experienceContent.title}
           description={experienceContent.description}
         />
+        <p className={styles.note}>
+          Linha do tempo qualitativa: datas e organizações são exibidas apenas quando confirmadas.
+        </p>
         <div ref={ref}>
           <ul className={styles.timeline}>
             {timeline.map((entry) => {

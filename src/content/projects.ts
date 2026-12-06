@@ -3,7 +3,8 @@ import type { Project } from '../types/content';
 export const projectsContent = {
   title: 'Projetos em destaque',
   description:
-    'Repositórios de Ciência de Dados, Automação, Observabilidade e Desenvolvimento Web desenvolvidos por Yohan Vallier.',
+    'Repositórios de Ciência de Dados, Automação, Observabilidade e Desenvolvimento Web desenvolvidos por Yohan Vallier. Todos os projetos são projetos de estudo e ainda estão em desenvolvimento.',
+  studyNotice: 'Projeto de estudo em desenvolvimento.',
   repositoryActionLabel: 'Acessar GitHub',
   unknownFieldLabel: 'Não informado nas fontes revisadas.',
 };
@@ -189,6 +190,104 @@ export const projects: Project[] = [
         checkedAt: '2026-11-23T10:43:00Z',
         notes:
           'Informações verificadas diretamente no código-fonte (package.json, src/, scripts/prerender.ts, tests/, netlify.toml e .github/workflows/).',
+      },
+    ],
+  },
+  {
+    id: 'freelance-hunter',
+    name: 'freelance_hunter',
+    repositoryUrl: 'https://github.com/YohanVallier/freelance_hunter',
+    verificationStatus: 'verified',
+    summary:
+      'Ferramenta local em Python para manter uma memória profissional declarada, persistindo perfil, competências, formação, certificações, idiomas e projetos vinculados em SQLite via SQLAlchemy, sem inventar experiências ou datas.',
+    problem:
+      'Evita que informações de perfil profissional sejam inferidas ou inventadas e impede a gravação de atributos sensíveis: campos omitidos permanecem como NULL, a taxonomia é semeada de forma idempotente e valores protegidos são recusados antes de chegarem ao banco.',
+    technologies: [
+      'Python 3.11+',
+      'SQLAlchemy',
+      'SQLite',
+      'Pydantic',
+      'pydantic-settings',
+      'Pytest',
+    ],
+    features: [
+      'Persistência de perfil, competências, formação, certificações, idiomas e projetos vinculados em SQLite, com campos opcionais mantidos como NULL quando omitidos',
+      'Validação de entrada com Pydantic e bloqueio de atributos sensíveis (SensitiveDataError) antes da gravação no banco',
+      'Taxonomia de áreas e competências com semeadura idempotente, sem duplicar registros entre execuções',
+      'Configuração de busca para experiências formais, freelances ou ambas (FREELANCE, JOB ou BOTH) e registro de diretrizes aprendidas com fonte opcional',
+      'Camada de repositórios sobre SQLAlchemy com sessão configurável por variáveis de ambiente e suíte de testes em Pytest',
+    ],
+    technicalHighlight:
+      'Separação entre bootstrap, configuração, sessão, repositórios, schemas e validação de dados sensíveis, com tipagem por Pydantic, configuração via DATABASE_URL/LOG_LEVEL e persistência local em SQLite, sem serviço externo nem exposição pública do perfil.',
+    evidence: [
+      {
+        sourceType: 'repository',
+        sourceUrl: 'https://github.com/YohanVallier/freelance_hunter',
+        commitSha: null,
+        checkedAt: '2026-12-06T15:11:20Z',
+        notes:
+          'Informações verificadas a partir do README.md, da árvore de arquivos e das estatísticas de linguagens retornadas pela API do GitHub.',
+      },
+    ],
+  },
+  {
+    id: 'n8n-multi-agent-software-factory-data-science',
+    name: 'n8n Multi-Agent Software Factory (Data Science)',
+    repositoryUrl:
+      'https://github.com/YohanVallier/n8n-multi-agent-software-factory-data-science',
+    verificationStatus: 'verified',
+    summary:
+      'Blueprint de estudo de um fluxo multiagente no n8n para projetos de Ciência de Dados, documentando em JSON e imagens as etapas de intake, planejamento, geração de tarefas, montagem, revisão de segurança, correção, documentação, validação e entrega em ZIP.',
+    problem:
+      'Serve como referência de arquitetura para dividir um fluxo grande em etapas, papéis e revisões antes de implementar automação real, sem publicar prompts, código de orquestração ou endpoints executáveis.',
+    technologies: ['n8n', 'JSON', 'Blueprint multiagente'],
+    features: [
+      'Topologia completa do estudo preservada em JSON, com blueprint principal e cópia redigida do workflow',
+      'Etapas de intake, requisitos e planejamento, geração de tarefas, montagem, revisão de segurança, correção, documentação, validação e entrega em ZIP',
+      'Laço de correção limitado, que interrompe o desenho após um número restrito de tentativas',
+      'Capturas do canvas, diagrama de arquitetura e payloads/relatórios genéricos para estudo em assets/ e examples/',
+      'Publicação intencionalmente não executável: prompts, personas, JavaScript de orquestração, fórmulas de custo e endpoints foram removidos',
+    ],
+    technicalHighlight:
+      'Artefato de arquitetura versionado como JSON e diagramas, que separa desenho do fluxo, revisão e entrega sem expor credenciais ou automação executável; não é um template importável para produção.',
+    evidence: [
+      {
+        sourceType: 'repository',
+        sourceUrl: 'https://github.com/YohanVallier/n8n-multi-agent-software-factory-data-science',
+        commitSha: null,
+        checkedAt: '2026-12-06T15:11:20Z',
+        notes:
+          'Informações verificadas a partir do README.md (versões em inglês e português) e da árvore de arquivos retornada pela API do GitHub.',
+      },
+    ],
+  },
+  {
+    id: 'n8n-multi-agent-fullstack-factory',
+    name: 'n8n Multi-Agent Fullstack Factory',
+    repositoryUrl: 'https://github.com/YohanVallier/n8n-multi-agent-fullstack-factory',
+    verificationStatus: 'verified',
+    summary:
+      'Blueprint de arquitetura de um fluxo multiagente no n8n para gerar aplicações fullstack com tela, API e banco, preservando em JSON a topologia de 66 nós e 59 ligações, da classificação da conversa à entrega de um ZIP com Docker.',
+    problem:
+      'Demonstra como decompor um fluxo grande em requisitos, arquitetura, desenvolvimento paralelo de frontend e backend, três revisões em sequência e correção por módulo, servindo como mapa de orquestração antes de uma implementação real.',
+    technologies: ['n8n', 'JSON', 'Docker', 'Blueprint multiagente'],
+    features: [
+      'Topologia de 66 nós e 59 ligações preservada em workflow/multi_agent_fullstack_factory_blueprint.json',
+      'Classificação da conversa entre chat e pedido de sistema, seguida de requisitos, arquitetura, tela e banco em paralelo',
+      'Desenvolvimento paralelo de frontend e backend, com revisões sequenciais de segurança, teste e código',
+      'Correção separada por módulo com limite de até três voltas e entrega final em ZIP com Docker e link de download',
+      'Canvas e diagrama de arquitetura em assets/ e relatórios genéricos em examples/',
+    ],
+    technicalHighlight:
+      'Desenho de orquestração com paralelismo, revisão em cadeia e laço de correção limitado, documentado como JSON e diagramas; o JSON publicado não executa por design, pois prompts, schemas de saída, JavaScript, caminhos de webhook e credenciais foram removidos.',
+    evidence: [
+      {
+        sourceType: 'repository',
+        sourceUrl: 'https://github.com/YohanVallier/n8n-multi-agent-fullstack-factory',
+        commitSha: null,
+        checkedAt: '2026-12-06T15:11:20Z',
+        notes:
+          'Informações verificadas a partir do README.md e da árvore de arquivos retornada pela API do GitHub.',
       },
     ],
   },

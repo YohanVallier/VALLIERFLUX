@@ -12,7 +12,7 @@ export function Hero() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => setCycle((c) => c + 1), 20_000);
+    const id = window.setInterval(() => setCycle((c) => c + 1), 3_000);
     return () => window.clearInterval(id);
   }, []);
 
@@ -21,10 +21,10 @@ export function Hero() {
       <Container className={styles.layout}>
         <div className={styles.copy}>
           <p className={styles.slogan}>{brandIdentity.slogan}</p>
-          <p className={styles.name}>{hero.owner}</p>
           <p className={styles.identity}>{hero.professionalIdentity}</p>
           <h1 id="inicio-title">{hero.title}</h1>
           <p className={styles.subtitle}>{hero.subtitle}</p>
+          <p className={styles.name}>{hero.owner}</p>
           <div className={styles.actions}>
             <Button href={hero.primaryAction.href}>
               {hero.primaryAction.label}
@@ -57,22 +57,31 @@ export function Hero() {
             </div>
             <div className={styles.code}>
               <div key={cycle}>
-              <p style={{ '--chars': 30, '--delay': '0ms' } as CSSProperties}>
-                <span className={styles.comment}>// Uma ideia. Muitas conexões.</span>
-              </p>
-              <p style={{ '--chars': 14, '--delay': '900ms' } as CSSProperties}>
-                <span className={styles.keyword}>const</span> flux = {'{'}
-              </p>
-              <p className={styles.indent} style={{ '--chars': 18, '--delay': '1320ms' } as CSSProperties}>
-                code: <span className={styles.string}>'construir'</span>,
-              </p>
-              <p className={styles.indent} style={{ '--chars': 20, '--delay': '1860ms' } as CSSProperties}>
-                data: <span className={styles.string}>'compreender'</span>,
-              </p>
-              <p className={styles.indent} style={{ '--chars': 22, '--delay': '2460ms' } as CSSProperties}>
-                automation: <span className={styles.string}>'conectar'</span>
-              </p>
-              <p style={{ '--chars': 2, '--delay': '3120ms' } as CSSProperties}>{'};'}</p>
+                <p style={{ '--chars': 30, '--delay': '0ms' } as CSSProperties}>
+                  <span className={styles.comment}>// Uma ideia. Muitas conexões.</span>
+                </p>
+                <p style={{ '--chars': 14, '--delay': '650ms' } as CSSProperties}>
+                  <span className={styles.keyword}>const</span> flux = {'{'}
+                </p>
+                <p
+                  className={styles.indent}
+                  style={{ '--chars': 18, '--delay': '1300ms' } as CSSProperties}
+                >
+                  code: <span className={styles.string}>'construir'</span>,
+                </p>
+                <p
+                  className={styles.indent}
+                  style={{ '--chars': 20, '--delay': '1750ms' } as CSSProperties}
+                >
+                  data: <span className={styles.string}>'compreender'</span>,
+                </p>
+                <p
+                  className={styles.indent}
+                  style={{ '--chars': 22, '--delay': '2200ms' } as CSSProperties}
+                >
+                  automation: <span className={styles.string}>'conectar'</span>
+                </p>
+                <p style={{ '--chars': 2, '--delay': '2700ms' } as CSSProperties}>{'};'}</p>
               </div>
               <div className={styles.pipeline}>
                 <span>IDEIA</span>
