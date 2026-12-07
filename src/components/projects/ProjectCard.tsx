@@ -1,7 +1,9 @@
 import { ArrowRight, ArrowUpRight, FolderGit2 } from 'lucide-react';
 import type { Project } from '../../types/content';
-import { projectsContent, projectVerificationLabels } from '../../content/projects';
+import { projectVerificationLabels } from '../../content/projects';
 import { findCaseStudy } from '../../content/case-studies';
+import { uiCopy } from '../../content/ui';
+import { useLocale } from '../../i18n/locale';
 import { caseStudyHref } from '../../lib/routes';
 import { Button } from '../ui/Button';
 import styles from './ProjectCard.module.css';
@@ -11,33 +13,35 @@ export interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const locale = useLocale();
+  const ui = uiCopy[locale].projects;
   const titleId = `project-${project.id}-title`;
-  const unknown = projectsContent.unknownFieldLabel;
-  const caseStudy = findCaseStudy(project.id);
-  const studyHref = caseStudy ? caseStudyHref(import.meta.env.BASE_URL, project.id) : null;
+  const unknown = ui.unknownField;
+  const caseStudy = findCaseStudy(project.id, locale);
+  const studyHref = caseStudy ? caseStudyHref(import.meta.env.BASE_URL, project.id, locale) : null;
   return (
     <article className={styles.card} aria-labelledby={titleId}>
       <div className={styles.top}>
         <FolderGit2 size={28} aria-hidden="true" />
         <span>
-          {project.verificationStatus === 'verified' ? 'Fontes revisadas' : 'Revisão de fontes'}
+          {project.verificationStatus === 'verified' ? ui.verifiedSources : ui.pendingSources}
         </span>
       </div>
       <h3 id={titleId}>{project.name}</h3>
       <p className={styles.notice}>
-        {projectsContent.studyNotice} {projectVerificationLabels[project.verificationStatus]}
+        {ui.studyNotice} {projectVerificationLabels[locale][project.verificationStatus]}
       </p>
       <p className={styles.summary}>{project.summary || unknown}</p>
       <dl className={styles.details}>
         {project.problem ? (
           <div>
-            <dt>Problema que resolve</dt>
+            <dt>{ui.problem}</dt>
             <dd>{project.problem}</dd>
           </div>
         ) : null}
         {project.technologies.length ? (
           <div>
-            <dt>Tecnologias</dt>
+            <dt>{ui.technologies}</dt>
             <dd>
               <ul className={styles.tags}>
                 {project.technologies.map((technology) => (
@@ -49,7 +53,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         ) : null}
         {project.features.length ? (
           <div>
-            <dt>Principais funcionalidades</dt>
+            <dt>{ui.features}</dt>
             <dd>
               <ul className={styles.features}>
                 {project.features.map((feature) => (
@@ -61,7 +65,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         ) : null}
         {project.technicalHighlight ? (
           <div>
-            <dt>Diferencial técnico</dt>
+            <dt>{ui.highlight}</dt>
             <dd>{project.technicalHighlight}</dd>
           </div>
         ) : null}
@@ -70,14 +74,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
       !project.technologies.length &&
       !project.features.length &&
       !project.technicalHighlight ? (
-        <p className={styles.verificationNote}>
-          Os detalhes técnicos deste repositório estão em verificação.
-        </p>
+        <p className={styles.verificationNote}>{ui.pendingDetails}</p>
       ) : null}
       <div className={styles.actions}>
         {studyHref && caseStudy ? (
-          <Button href={studyHref} aria-label={`Ler estudo de caso: ${project.name}`}>
-            Ler estudo de caso
+          <Button href={studyHref} aria-label={ui.readCaseStudyAria(project.name)}>
+            {ui.readCaseStudy}
             <ArrowRight aria-hidden="true" />
           </Button>
         ) : null}
@@ -85,9 +87,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
           href={project.repositoryUrl}
           target="_blank"
           variant="secondary"
-          aria-label={`${projectsContent.repositoryActionLabel}: ${project.name}`}
+          aria-label={`${ui.repository}: ${project.name}`}
         >
-          {projectsContent.repositoryActionLabel}
+          {ui.repository}
           <ArrowUpRight aria-hidden="true" />
         </Button>
       </div>

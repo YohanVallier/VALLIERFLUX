@@ -1,3 +1,5 @@
+import { contactMessages } from '../content/contactMessages';
+import type { Locale } from '../types/content';
 import { type ContactPayload, validateContactPayload } from '../lib/contactValidation';
 
 export type ContactSubmitStatus =
@@ -18,7 +20,6 @@ export interface ContactSubmitResult {
 const REQUEST_TIMEOUT_MS = 15_000;
 const FORMSPREE_ENDPOINT_REGEX = /^https:\/\/formspree\.io\/f\/[A-Za-z0-9_-]+$/;
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-const WEB3FORMS_SUBJECT = 'Novo contato — VALLIER.FLUX';
 
 export function isWeb3FormsEndpoint(endpoint: string): boolean {
   return endpoint.trim() === WEB3FORMS_ENDPOINT;
@@ -47,41 +48,38 @@ export function isContactConfigured(endpointOverride?: string | undefined): bool
   return isWeb3FormsEndpoint(endpoint) ? getContactAccessKey().length > 0 : true;
 }
 
-function unconfiguredResult(): ContactSubmitResult {
-  return {
-    status: 'unconfigured',
-    message:
-      'O formulário direto está temporariamente indisponível neste ambiente. Utilize o e-mail direto abaixo.',
-  };
-}
-
 export async function submitContactForm(
   payload: ContactPayload,
   fetchImpl: typeof fetch = fetch,
   endpointOverride?: string | undefined,
   accessKeyOverride?: string | undefined,
+  locale: Locale = 'pt',
 ): Promise<ContactSubmitResult> {
+  const messages = contactMessages[locale];
   const endpoint = (endpointOverride ?? getContactEndpoint()).trim();
   const accessKey = (accessKeyOverride ?? getContactAccessKey()).trim();
   const usesWeb3Forms = isWeb3FormsEndpoint(endpoint);
 
   if (!isValidContactEndpoint(endpoint) || (usesWeb3Forms && !accessKey)) {
-    return unconfiguredResult();
+    return {
+      status: 'unconfigured',
+      message: messages.unconfigured,
+    };
   }
 
   // Honeypot preenchido: descarta silenciosamente sem vazar detalhes
   if (payload.company && payload.company.trim().length > 0) {
     return {
       status: 'success',
-      message: 'Mensagem recebida.',
+      message: messages.honeypotSuccess,
     };
   }
 
-  const validation = validateContactPayload(payload);
+  const validation = validateContactPayload(payload, locale);
   if (!validation.valid) {
     return {
       status: 'validation_error',
-      message: 'Revise os campos destacados antes de enviar.',
+      message: messages.validationSummary,
       fieldErrors: validation.errors,
     };
   }
@@ -103,7 +101,14 @@ export async function submitContactForm(
         Accept: 'application/json',
       },
       body: JSON.stringify(
-        usesWeb3Forms ? { access_key: accessKey, subject: WEB3FORMS_SUBJECT, ...fields } : fields,
+        usesWeb3Forms
+          ? {
+              access_key: accessKey,
+              subject: messages.subject,
+              replyto: fields.email,
+              ...fields,
+            }
+          : fields,
       ),
       signal: controller.signal,
     });
@@ -111,15 +116,14 @@ export async function submitContactForm(
     if (response.status === 429) {
       return {
         status: 'rate_limited',
-        message:
-          'Muitas tentativas em sequência. Aguarde alguns instantes ou utilize o e-mail direto.',
+        message: messages.rateLimited,
       };
     }
 
     if (!response.ok) {
       return {
         status: 'server_error',
-        message: 'Não foi possível concluir o envio agora. Tente novamente ou use o e-mail direto.',
+        message: messages.serverError,
       };
     }
 
@@ -130,27 +134,24 @@ export async function submitContactForm(
     if (data?.ok !== true && data?.success !== true) {
       return {
         status: 'server_error',
-        message:
-          'O serviço de entrega não confirmou o recebimento. Verifique os dados ou use o e-mail direto.',
+        message: messages.notConfirmed,
       };
     }
 
     return {
       status: 'success',
-      message:
-        'Mensagem enviada com sucesso. O provedor confirmou o recebimento para processamento.',
+      message: messages.success,
     };
   } catch (err) {
     if ((err as Error)?.name === 'AbortError') {
       return {
         status: 'timeout',
-        message:
-          'O tempo limite de envio expirou (15s). Verifique sua conexão ou utilize o e-mail direto.',
+        message: messages.timeout,
       };
     }
     return {
       status: 'network_error',
-      message: 'Falha de conexão ao enviar a mensagem. Tente novamente ou utilize o e-mail direto.',
+      message: messages.networkError,
     };
   } finally {
     clearTimeout(timeoutId);

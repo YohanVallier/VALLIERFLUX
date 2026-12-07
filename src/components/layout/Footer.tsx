@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
-import { brandIdentity, siteConfig } from '../../content/site';
+import { brandIdentity, siteConfig, siteCopy } from '../../content/site';
+import { useLocale } from '../../i18n/locale';
 import { Container } from '../ui/Container';
 import styles from './Footer.module.css';
 
@@ -9,6 +10,8 @@ export interface FooterProps {
 }
 
 export function Footer({ homeHref }: FooterProps = {}) {
+  const locale = useLocale();
+  const copy = siteCopy[locale];
   const inicioHref = homeHref ? `${homeHref}#inicio` : '#inicio';
   return (
     <footer className={styles.footer}>
@@ -19,9 +22,11 @@ export function Footer({ homeHref }: FooterProps = {}) {
           </a>
           <p className={styles.slogan}>{brandIdentity.slogan}</p>
         </div>
-        <p className={styles.owner}>Portfólio de {siteConfig.owner}.</p>
+        <p className={styles.owner}>
+          {copy.footer.portfolioOf} {siteConfig.owner}.
+        </p>
         <a className={styles.back} href={inicioHref}>
-          Voltar ao início <ArrowUpRight size={18} aria-hidden="true" />
+          {copy.footer.backToStart} <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </Container>
     </footer>

@@ -160,7 +160,7 @@ section[id] {
 
 ::selection {
   background: var(--color-primary-strong);
-  color: var(--color-text);
+  color: var(--color-on-primary);
 }
 
 .sr-only {

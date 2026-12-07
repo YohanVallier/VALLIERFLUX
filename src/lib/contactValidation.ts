@@ -1,3 +1,6 @@
+import { contactMessages } from '../content/contactMessages';
+import type { Locale } from '../types/content';
+
 export interface ContactPayload {
   name: string;
   email: string;
@@ -12,29 +15,33 @@ export interface ValidationResult {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function validateContactPayload(payload: ContactPayload): ValidationResult {
+export function validateContactPayload(
+  payload: ContactPayload,
+  locale: Locale = 'pt',
+): ValidationResult {
   const errors: Partial<Record<keyof ContactPayload, string>> = {};
+  const messages = contactMessages[locale].validation;
 
   const name = (payload.name ?? '').trim();
   const email = (payload.email ?? '').trim();
   const message = (payload.message ?? '').trim();
 
   if (name.length < 2) {
-    errors.name = 'Informe seu nome com pelo menos 2 caracteres.';
+    errors.name = messages.nameMin;
   } else if (name.length > 100) {
-    errors.name = 'O nome deve ter no máximo 100 caracteres.';
+    errors.name = messages.nameMax;
   }
 
   if (!email) {
-    errors.email = 'Informe um endereço de e-mail.';
+    errors.email = messages.emailRequired;
   } else if (email.length > 254 || !EMAIL_REGEX.test(email)) {
-    errors.email = 'Informe um endereço de e-mail válido.';
+    errors.email = messages.emailInvalid;
   }
 
   if (message.length < 10) {
-    errors.message = 'Escreva uma mensagem com pelo menos 10 caracteres.';
+    errors.message = messages.messageMin;
   } else if (message.length > 5000) {
-    errors.message = 'A mensagem deve ter no máximo 5000 caracteres.';
+    errors.message = messages.messageMax;
   }
 
   return {

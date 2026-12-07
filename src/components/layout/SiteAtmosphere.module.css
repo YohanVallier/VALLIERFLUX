@@ -1,0 +1,109 @@
+.wrapper {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Camada decorativa: cobre apenas o wrapper pós-Hero e recorta qualquer excesso. */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* Palco fixo durante a rolagem do wrapper: os blobs acompanham as seções. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.blob {
+  position: absolute;
+  width: clamp(20rem, 40vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 52% 48% 41% 59% / 55% 47% 53% 45%;
+  opacity: 0.11;
+  filter: blur(100px);
+  background: var(--color-primary);
+  transform: translate3d(0, 0, 0);
+}
+
+.blobOne {
+  top: -6%;
+  left: -8%;
+  animation: blob-drift-a 18s ease-in-out infinite alternate;
+}
+
+.blobTwo {
+  top: 38%;
+  right: -10%;
+  width: clamp(16rem, 34vw, 28rem);
+  opacity: 0.09;
+  background: var(--color-primary-light);
+  animation: blob-drift-b 23s ease-in-out infinite alternate;
+}
+
+.blobThree {
+  bottom: -12%;
+  left: 18%;
+  width: clamp(18rem, 36vw, 30rem);
+  opacity: 0.1;
+  background: var(--color-primary-strong);
+  animation: blob-drift-c 15s ease-in-out infinite alternate;
+}
+
+@keyframes blob-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6vw, 4vh, 0) scale(1.14);
+  }
+}
+
+@keyframes blob-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(-5vw, 6vh, 0) scale(0.94);
+  }
+}
+
+@keyframes blob-drift-c {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(4vw, -5vh, 0) scale(1.1);
+  }
+}
+
+@media (max-width: 48rem) {
+  .blob {
+    width: clamp(14rem, 62vw, 20rem);
+    filter: blur(64px);
+  }
+
+  .blobTwo {
+    width: clamp(12rem, 52vw, 17rem);
+  }
+
+  .blobThree {
+    width: clamp(13rem, 56vw, 18rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}

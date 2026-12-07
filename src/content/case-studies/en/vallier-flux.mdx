@@ -1,0 +1,79 @@
+## The problem
+
+A portfolio for a web development audience has to prove three things at once: that the author writes code other people can read, that they understand performance and accessibility, and that the site does not depend on framework magic to work.
+
+The initial decision was not to use Next.js. The site is a static page with typed local content, and replacing that with a server runtime would add surface without solving any real problem.
+
+## How the HTML is generated
+
+The build has five stages, all mandatory:
+
+```text
+tsc --noEmit                 # types
+check:content                # required content and documentation
+vite build                   # client bundle
+vite build --ssr             # rendering entry
+tsx scripts/prerender.ts     # final HTML per route
+```
+
+`entry-server.ts` renders the React tree with `renderToString`. The prerender script injects the HTML into `dist/index.html`, generates a copy per case study in `dist/projetos/<id>/index.html` and adjusts the title, description, `canonical`, `og:url` and social image per route.
+
+The client hydrates the same component the server rendered. No route is resolved by JavaScript before the first paint: the distributed HTML already contains the content.
+
+## Routing without a routing library
+
+With four static pages, a full router is dead weight. `parseRoute` strips the public base (`/` or `/VALLIERFLUX/`), normalizes `index.html` and recognizes only `/projetos/<id>/`:
+
+```ts
+const segments = path.split('/').filter(Boolean);
+if (segments.length === 2 && segments[0] === 'projetos') {
+  const projectId = segments[1];
+  if (projectId && caseStudyIds.has(projectId)) return { kind: 'project', projectId };
+}
+return homeRoute;
+```
+
+The same parser runs in the prerender and in the browser. It is the guarantee that the prerendered page and the hydrated version agree — the requirement for avoiding mismatch.
+
+## A design system in tokens
+
+Colors, spacing, typography and motion are CSS variables in `src/styles/tokens.css`. Components use CSS Modules. Space Grotesk is served locally as a variable WOFF2 with `font-display: swap` — no third-party font request.
+
+This choice has a practical consequence: the site works under a restrictive CSP (`default-src 'self'`), without `unsafe-inline` in scripts and without an external domain allowed for fonts.
+
+## Accessibility as a build requirement
+
+- Contrast measured, not assumed.
+- 3 px visible focus, never removed.
+- `prefers-reduced-motion` neutralizes animations and `scroll-behavior`.
+- Interaction targets of at least 44 px.
+- Skip link, mobile menu with `inert` and focus return.
+- Automated tests with `axe-core` across five widths and three browsers.
+
+None of these checks is optional: the pipeline fails if the accessibility test fails.
+
+## What each gate prevents
+
+| Gate                     | Prevents                              |
+| ------------------------ | ------------------------------------- |
+| Strict `tsc --noEmit`    | Divergent content contract            |
+| `check:content`          | Content without documented provenance |
+| Zero-warning ESLint      | Dead code and loose dependencies      |
+| Vitest + Testing Library | Regression in validation and routing  |
+| Playwright + axe         | Accessibility and SEO regression      |
+| Lighthouse CI            | Performance degradation               |
+
+## Limits
+
+Content is local, so updating requires a commit and deploy — there is no CMS. The site is one page with case study pages, not a blog with search. The contact form submits through Web3Forms with the recipient's public key; without it, it stays disabled instead of simulating a submission.
+
+## Next steps
+
+1. Additional languages with their own routes and `hreflang`.
+2. Runnable demos of excerpts from the data projects.
+3. Static search and RSS if the volume of texts justifies it.
+
+## Links
+
+- [Code on GitHub](https://github.com/YohanVallier/VALLIERFLUX)
+- [DataForge](https://github.com/YohanVallier/DataForge) · [BeaconOps](https://github.com/YohanVallier/BeaconOps)

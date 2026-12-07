@@ -1,8 +1,12 @@
 import { ArrowLeft, ArrowUpRight, CalendarDays, Clock, Github } from 'lucide-react';
 import { findCaseStudy } from '../../content/case-studies';
 import { getCaseStudyComponent } from '../../content/case-studies/registry';
-import { projects } from '../../content/projects';
-import { homeHref } from '../../lib/routes';
+import { projectsByLocale } from '../../content/projects';
+import { uiCopy } from '../../content/ui';
+import { alternateLocale, useLocale } from '../../i18n/locale';
+import { caseStudyHref, homeHref } from '../../lib/routes';
+import type { Locale } from '../../types/content';
+import { CaseStudyGallery } from './CaseStudyGallery';
 import { Header } from '../layout/Header';
 import { Footer } from '../layout/Footer';
 import { Container } from '../ui/Container';
@@ -13,36 +17,55 @@ export interface CaseStudyPageProps {
   projectId: string;
 }
 
+const englishMonths = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
 /** Formata apenas a data (sem hora) — determinístico no servidor e no cliente. */
-function formatDate(isoDate: string): string {
+function formatDate(isoDate: string, locale: Locale): string {
   const [year, month, day] = isoDate.split('-');
-  return year && month && day ? `${day}/${month}/${year}` : isoDate;
+  const monthName = month ? englishMonths[Number(month) - 1] : undefined;
+
+  if (!year || !day || !month || !monthName) return isoDate;
+  return locale === 'en' ? `${monthName} ${Number(day)}, ${year}` : `${day}/${month}/${year}`;
 }
 
 export function CaseStudyPage({ projectId }: CaseStudyPageProps) {
-  const meta = findCaseStudy(projectId);
-  const Content = getCaseStudyComponent(projectId);
-  const project = projects.find((entry) => entry.id === projectId) ?? null;
-  const homeUrl = homeHref(import.meta.env.BASE_URL);
+  const locale = useLocale();
+  const ui = uiCopy[locale];
+  const meta = findCaseStudy(projectId, locale);
+  const Content = getCaseStudyComponent(projectId, locale);
+  const project = projectsByLocale[locale].find((entry) => entry.id === projectId) ?? null;
+  const base = import.meta.env.BASE_URL;
+  const homeUrl = homeHref(base, locale);
+  const alternateHref = caseStudyHref(base, projectId, alternateLocale(locale));
 
   if (!meta || !Content) {
     return (
       <>
-        <Header homeHref={homeUrl} />
+        <Header homeHref={homeUrl} alternateHref={alternateHref} />
         <main id="conteudo" tabIndex={-1}>
           <Container>
             <article className={styles.article} aria-labelledby="estudo-indisponivel-title">
               <a className={styles.back} href={`${homeUrl}#projetos`}>
                 <ArrowLeft size={18} aria-hidden="true" />
-                Voltar aos projetos
+                {ui.caseStudy.back}
               </a>
               <h1 id="estudo-indisponivel-title" className={styles.title}>
-                Estudo de caso indisponível
+                {ui.caseStudy.unavailableTitle}
               </h1>
-              <p className={styles.lead}>
-                Este estudo de caso não está disponível no momento. Volte aos projetos para escolher
-                outro.
-              </p>
+              <p className={styles.lead}>{ui.caseStudy.unavailableBody}</p>
             </article>
           </Container>
         </main>
@@ -53,16 +76,19 @@ export function CaseStudyPage({ projectId }: CaseStudyPageProps) {
 
   return (
     <>
-      <Header homeHref={homeUrl} />
+      <Header homeHref={homeUrl} alternateHref={alternateHref} />
       <main id="conteudo" tabIndex={-1}>
         <Container>
           <article className={styles.article} aria-labelledby="estudo-title">
             <a className={styles.back} href={`${homeUrl}#projetos`}>
               <ArrowLeft size={18} aria-hidden="true" />
-              Voltar aos projetos
+              {ui.caseStudy.back}
             </a>
 
-            <p className={styles.eyebrow}>Estudo de caso{project ? ` · ${project.name}` : ''}</p>
+            <p className={styles.eyebrow}>
+              {ui.caseStudy.eyebrow}
+              {project ? ` · ${project.name}` : ''}
+            </p>
             <h1 id="estudo-title" className={styles.title}>
               {meta.title}
             </h1>
@@ -71,12 +97,12 @@ export function CaseStudyPage({ projectId }: CaseStudyPageProps) {
             <ul className={styles.meta}>
               <li>
                 <CalendarDays size={16} aria-hidden="true" />
-                <span className="sr-only">Publicado em </span>
-                <time dateTime={meta.publishedAt}>{formatDate(meta.publishedAt)}</time>
+                <span className="sr-only">{`${ui.caseStudy.publishedOn} `}</span>
+                <time dateTime={meta.publishedAt}>{formatDate(meta.publishedAt, locale)}</time>
               </li>
               <li>
                 <Clock size={16} aria-hidden="true" />
-                {meta.readingMinutes} min de leitura
+                {ui.caseStudy.readingTime(meta.readingMinutes)}
               </li>
               {meta.topics.map((topic) => (
                 <li key={topic} className={styles.topic}>
@@ -84,6 +110,8 @@ export function CaseStudyPage({ projectId }: CaseStudyPageProps) {
                 </li>
               ))}
             </ul>
+
+            {meta.screenshots?.length ? <CaseStudyGallery screenshots={meta.screenshots} /> : null}
 
             <div className={styles.prose}>
               <Content />
@@ -94,18 +122,18 @@ export function CaseStudyPage({ projectId }: CaseStudyPageProps) {
                 <Button
                   href={project.repositoryUrl}
                   target="_blank"
-                  aria-label={`Abrir repositório de ${project.name} no GitHub`}
+                  aria-label={ui.caseStudy.repositoryAria(project.name)}
                 >
                   <Github size={18} aria-hidden="true" />
-                  Ver repositório
+                  {ui.caseStudy.viewRepository}
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </Button>
               ) : null}
               <Button href={`${homeUrl}#contato`} variant="secondary">
-                Falar sobre este projeto
+                {ui.caseStudy.discuss}
               </Button>
               <Button href={`${homeUrl}#projetos`} variant="secondary">
-                Ver todos os projetos
+                {ui.caseStudy.allProjects}
               </Button>
             </div>
           </article>

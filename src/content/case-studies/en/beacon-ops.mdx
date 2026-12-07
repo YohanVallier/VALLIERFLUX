@@ -1,0 +1,68 @@
+## The problem
+
+Monitoring internal APIs without relying on a commercial service requires three things that are often underestimated: reliable scheduling, incident state that does not duplicate alerts and protection against the fact that the monitored URL is supplied by the user.
+
+BeaconOps is a self-managed FastAPI platform that checks HTTP endpoints periodically, calculates indicators and fires webhooks when a service changes state.
+
+## Data model and states
+
+Each monitor stores the URL, expected status, latency threshold, expected body content and the consecutive-failure policy. An incident has a persisted lifecycle:
+
+```text
+OK ──consecutive failures >= threshold──▶ OPEN
+ ▲                                          │
+ └──consecutive recoveries >= threshold◀────┘
+```
+
+Persisting the state machine, instead of deciding in memory, is what prevents a restart from reopening an incident that was already notified and firing a duplicate alert.
+
+## Technical decisions
+
+### Concurrency limited by a semaphore
+
+The scheduler does not fire an unbounded `asyncio.gather`. A semaphore controls how many checks run at the same time, and failure isolation ensures that an exception in one monitor does not cancel the others.
+
+### Webhook deduplication by hash
+
+Before sending, the payload is reduced to a SHA-256 hash with a deduplication window. Failed delivery is recorded, not silenced. The goal is for the alert to be useful rather than repeated noise on every cycle.
+
+### SSRF in depth
+
+This is the part that requires the most care. A user-supplied URL cannot be used as it is:
+
+- DNS resolution before the request and blocking of private and loopback IPs;
+- revalidation after every redirect (the final destination may differ from the original);
+- restriction of allowed ports;
+- administrative credentials outside the payload and the URL.
+
+Validating only the URL string does not solve it: `http://example.com` may resolve to `127.0.0.1`. The check must happen on the resolved IP — and again after any redirect.
+
+## Architecture
+
+```text
+API (FastAPI) ──▶ repositories (SQLAlchemy) ──▶ SQLite/Postgres
+     │
+     ▼
+check service ──▶ HTTPX (with destination validation)
+     │
+     ▼
+scheduler (APScheduler) + semaphore + state machine
+     │
+     ▼
+webhook (deduplicated, with failure recording)
+```
+
+The HTTP layer contains no business rule. The check service does not know FastAPI. This separation is what allows the state machine to be tested without starting the server.
+
+## Quality and operation
+
+`mypy` strict, `ruff` and `pytest` on GitHub Actions. The Docker image is multi-stage and runs without root privileges. Metrics are calculated from persisted history: uptime, downtime, average and maximum latency and active incidents.
+
+## Declared limits
+
+The project is self-managed and aimed at a controlled environment. There is no SLA, cluster, distributed queue or multi-factor authentication. The scope is precisely to prove the design of verification, state and alerting without the complexity of a multi-region operation.
+
+## Links
+
+- [Code on GitHub](https://github.com/YohanVallier/BeaconOps)
+- [OWASP SSRF security documentation](https://owasp.org/www-community/attacks/Server_Side_Request_Forgery)

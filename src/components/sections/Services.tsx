@@ -11,14 +11,16 @@ import {
   Wrench,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { services, servicesContent } from '../../content/services';
+import { servicesCopy, type ServiceContent } from '../../content/services';
+import { uiCopy } from '../../content/ui';
+import { useLocale } from '../../i18n/locale';
 import { Button } from '../ui/Button';
 import { Container } from '../ui/Container';
 import { SectionHeading } from '../ui/SectionHeading';
 import { useReveal } from '../../hooks/useReveal';
 import styles from './Services.module.css';
 
-type ServiceIconId = (typeof services)[number]['iconId'];
+type ServiceIconId = ServiceContent['iconId'];
 
 const serviceIcons = {
   'chart-no-axes-combined': ChartNoAxesCombined,
@@ -39,18 +41,21 @@ function resolveServiceIcon(iconId: string): LucideIcon {
 }
 
 export function Services() {
+  const locale = useLocale();
+  const copy = servicesCopy[locale];
+  const ui = uiCopy[locale];
   const ref = useReveal<HTMLDivElement>();
   return (
     <section id="servicos" className={styles.section} aria-labelledby="servicos-title">
       <Container>
         <SectionHeading
           id="servicos-title"
-          eyebrow="04 / Serviços"
-          title={servicesContent.title}
-          description={servicesContent.description}
+          eyebrow={ui.services.eyebrow}
+          title={copy.content.title}
+          description={copy.content.description}
         />
         <div ref={ref} className={styles.grid}>
-          {services.map((service) => {
+          {copy.services.map((service) => {
             const Icon = resolveServiceIcon(service.iconId);
             return (
               <article className={styles.card} key={service.id}>
@@ -64,11 +69,9 @@ export function Services() {
           })}
         </div>
         <div className={styles.cta}>
-          <p className={styles.ctaText}>
-            Precisa de algo específico ou quer discutir um projeto? Vamos conversar.
-          </p>
+          <p className={styles.ctaText}>{ui.services.cta}</p>
           <Button href="#contato" variant="secondary">
-            Falar sobre um serviço
+            {ui.services.ctaButton}
           </Button>
         </div>
       </Container>

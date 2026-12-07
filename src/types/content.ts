@@ -3,6 +3,8 @@
  * Alterações de campos ou semântica exigem aprovação arquitetural.
  */
 
+export type Locale = 'pt' | 'en';
+
 export type SectionId =
   | 'inicio'
   | 'sobre'
@@ -46,13 +48,7 @@ export interface Project {
 /** Sem percentuais, rankings ou senioridade presumida. */
 export interface SkillCategory {
   id: string;
-  title:
-    | 'Data Science'
-    | 'Automação e Integrações'
-    | 'Front-end'
-    | 'Back-end'
-    | 'Banco de Dados'
-    | 'Ferramentas e Infraestrutura';
+  title: string;
   items: Array<{
     name: string;
     iconId: string | null;

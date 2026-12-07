@@ -1,5 +1,8 @@
+import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { useId, useState, type ChangeEvent, type FormEvent } from 'react';
 import type { ContactPayload } from '../../lib/contactValidation';
+import { uiCopy } from '../../content/ui';
+import { useLocale } from '../../i18n/locale';
 import {
   type ContactSubmitStatus,
   isContactConfigured,
@@ -13,7 +16,17 @@ export interface ContactFormProps {
   endpoint?: string | undefined;
 }
 
+const ERROR_STATUSES: ContactSubmitStatus[] = [
+  'validation_error',
+  'rate_limited',
+  'timeout',
+  'network_error',
+  'server_error',
+];
+
 export function ContactForm({ endpoint, configured }: ContactFormProps) {
+  const locale = useLocale();
+  const ui = uiCopy[locale].form;
   const isEnabled = configured ?? isContactConfigured(endpoint);
   const baseId = useId();
   const nameId = `${baseId}-name`;
@@ -32,6 +45,9 @@ export function ContactForm({ endpoint, configured }: ContactFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<ContactSubmitStatus | null>(null);
   const [feedback, setFeedback] = useState<string>('');
+
+  const isSuccess = status === 'success';
+  const isError = status !== null && ERROR_STATUSES.includes(status);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -53,7 +69,7 @@ export function ContactForm({ endpoint, configured }: ContactFormProps) {
     setFeedback('');
     setStatus(null);
 
-    const result = await submitContactForm(formData, fetch, endpoint);
+    const result = await submitContactForm(formData, fetch, endpoint, undefined, locale);
     setSubmitting(false);
     setStatus(result.status);
     setFeedback(result.message);
@@ -73,19 +89,18 @@ export function ContactForm({ endpoint, configured }: ContactFormProps) {
       onSubmit={handleSubmit}
       noValidate
       aria-describedby={statusId}
+      aria-busy={submitting}
       className={`${styles.form} ${isEnabled ? '' : styles.formDisabled}`.trim()}
     >
       {!isEnabled && (
         <div role="status" className={styles.notice}>
-          Envio pelo formulário desativado neste ambiente (endpoint não configurado). Nenhuma
-          mensagem será enviada enquanto a integração estiver pendente. Use os canais diretos ao
-          lado.
+          {ui.unconfigured}
         </div>
       )}
 
       {/* Honeypot anti-spam oculto */}
       <div className={styles.honeypot} aria-hidden="true">
-        <label htmlFor={honeypotId}>Empresa</label>
+        <label htmlFor={honeypotId}>{ui.company}</label>
         <input
           id={honeypotId}
           name="company"
@@ -98,7 +113,7 @@ export function ContactForm({ endpoint, configured }: ContactFormProps) {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor={nameId}>Nome</label>
+        <label htmlFor={nameId}>{ui.name}</label>
         <input
           id={nameId}
           name="name"
@@ -121,7 +136,7 @@ export function ContactForm({ endpoint, configured }: ContactFormProps) {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor={emailId}>E-mail</label>
+        <label htmlFor={emailId}>{ui.email}</label>
         <input
           id={emailId}
           name="email"
@@ -143,7 +158,7 @@ export function ContactForm({ endpoint, configured }: ContactFormProps) {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor={messageId}>Mensagem</label>
+        <label htmlFor={messageId}>{ui.message}</label>
         <textarea
           id={messageId}
           name="message"
@@ -165,20 +180,34 @@ export function ContactForm({ endpoint, configured }: ContactFormProps) {
       </div>
 
       <p className={styles.privacy}>
-        Quando o envio estiver habilitado, seu nome, e-mail e mensagem serão processados pelo
-        provedor de formulários configurado (Formspree ou Web3Forms) apenas para resposta ao contato
-        (veja <code>docs/privacy.md</code>).
+        {ui.privacyBefore}
+        <code>{ui.privacyFile}</code>
+        {ui.privacyAfter}
       </p>
 
       <div className={styles.actions}>
         <Button type="submit" disabled={!isEnabled || submitting}>
-          {submitting ? 'Enviando...' : 'Enviar mensagem'}
+          {submitting && <Loader2 className={styles.spinner} aria-hidden="true" />}
+          <span>{submitting ? ui.submitting : ui.submit}</span>
         </Button>
       </div>
 
-      <div id={statusId} aria-live="polite" className={styles.feedback}>
-        {feedback && (
-          <p className={status === 'success' ? styles.success : styles.failure}>{feedback}</p>
+      <div
+        id={statusId}
+        aria-live={isError ? 'assertive' : 'polite'}
+        aria-atomic="true"
+        className={styles.statusRegion}
+      >
+        {feedback && (isSuccess || isError) && (
+          <p
+            role={isSuccess ? 'status' : 'alert'}
+            className={`${styles.feedback} ${isSuccess ? styles.feedbackSuccess : styles.feedbackError}`}
+          >
+            <span className={styles.feedbackIcon} aria-hidden="true">
+              {isSuccess ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
+            </span>
+            <span>{feedback}</span>
+          </p>
         )}
       </div>
     </form>

@@ -38,6 +38,8 @@ jobs:
         run: npm run build
         env:
           VITE_BASE_PATH: '/VALLIERFLUX/'
+          VITE_CONTACT_ENDPOINT: 'https://api.web3forms.com/submit'
+          VITE_CONTACT_ACCESS_KEY: ${{ secrets.VITE_CONTACT_ACCESS_KEY }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

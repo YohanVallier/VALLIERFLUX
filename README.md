@@ -115,12 +115,12 @@
   </tr>
 </table>
 
-| Layer | Technologies |
-| --- | --- |
-| **Frontend** | `React 19` · `TypeScript 5.9 (strict)` · `Vite 7` · `CSS Modules` · `Lucide React` |
-| **Optional Contact** | `Web3Forms` (250/month, free) · `Formspree` (50/month, free) — `POST` JSON over HTTPS |
+| Layer                 | Technologies                                                                                                         |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Frontend**          | `React 19` · `TypeScript 5.9 (strict)` · `Vite 7` · `CSS Modules` · `Lucide React`                                   |
+| **Optional Contact**  | `Web3Forms` (250/month, free) · `Formspree` (50/month, free) — `POST` JSON over HTTPS                                |
 | **Testing & Quality** | `Vitest` · `React Testing Library` · `Playwright` · `@axe-core/playwright` · `Lighthouse CI` · `ESLint` · `Prettier` |
-| **CI/CD & Hosting** | `GitHub Actions` (QA + GitHub Pages deploy) · `Netlify` (`netlify.toml`) |
+| **CI/CD & Hosting**   | `GitHub Actions` (QA + GitHub Pages deploy) · `Netlify` (`netlify.toml`)                                             |
 
 <a id="en-architecture"></a>
 
@@ -160,10 +160,10 @@ cp .env.example .env.local
 npm run dev
 ```
 
-*Runs at `http://127.0.0.1:5173`. On Windows PowerShell use `Copy-Item .env.example .env.local`. Never commit `.env.local` and restart Vite after editing env vars.*
-    </td>
-    <td width="50%" valign="top">
-      <h4>🏗️ Production Build &amp; Preview</h4>
+_Runs at `http://127.0.0.1:5173`. On Windows PowerShell use `Copy-Item .env.example .env.local`. Never commit `.env.local` and restart Vite after editing env vars._
+</td>
+<td width="50%" valign="top">
+<h4>🏗️ Production Build &amp; Preview</h4>
 
 ```sh
 # Runs typecheck, content check,
@@ -174,8 +174,9 @@ npm run build
 npm run preview
 ```
 
-*Local production preview is served at **`http://127.0.0.1:4173`**.*
-    </td>
+_Local production preview is served at **`http://127.0.0.1:4173`**._
+</td>
+
   </tr>
 </table>
 
@@ -184,24 +185,24 @@ npm run preview
 
 <br/>
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start Vite development server (`127.0.0.1:5173`). |
-| `npm run build` | Run typecheck, content check, client/SSR builds, and prerendering. |
-| `npm run preview` | Serve the production build locally on port `4173`. |
-| `npm run lint` | Run ESLint with zero warnings allowed (`--max-warnings 0`). |
-| `npm run typecheck` | Run TypeScript type checking without emitting files. |
-| `npm test` | Run unit and component tests with Vitest. |
-| `npm run test:watch` | Run Vitest in interactive watch mode. |
-| `npm run test:e2e` | Run Playwright E2E suite (Chromium, Firefox, WebKit). |
-| `npm run test:a11y` | Run Playwright + axe-core accessibility tests. |
-| `npm run audit:lighthouse` | Run Lighthouse CI audit against `dist/`. |
-| `npm run check:content` | Validate local content and required documentation files. |
-| `npm run gen:og` | Regenerate the 1200×630 `public/og-cover.png` social card from `scripts/generate-og.ts`. |
-| `npm run verify:projects` | Query public GitHub repository metadata for human review. |
-| `npm run check:spec` | Validate `docs/project-spec.json` syntax. |
-| `npm run format:check` | Check Prettier formatting without modifying files. |
-| `npm run format` | Format project files with Prettier. |
+| Command                    | Purpose                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| `npm run dev`              | Start Vite development server (`127.0.0.1:5173`).                                        |
+| `npm run build`            | Run typecheck, content check, client/SSR builds, and prerendering.                       |
+| `npm run preview`          | Serve the production build locally on port `4173`.                                       |
+| `npm run lint`             | Run ESLint with zero warnings allowed (`--max-warnings 0`).                              |
+| `npm run typecheck`        | Run TypeScript type checking without emitting files.                                     |
+| `npm test`                 | Run unit and component tests with Vitest.                                                |
+| `npm run test:watch`       | Run Vitest in interactive watch mode.                                                    |
+| `npm run test:e2e`         | Run Playwright E2E suite (Chromium, Firefox, WebKit).                                    |
+| `npm run test:a11y`        | Run Playwright + axe-core accessibility tests.                                           |
+| `npm run audit:lighthouse` | Run Lighthouse CI audit against `dist/`.                                                 |
+| `npm run check:content`    | Validate local content and required documentation files.                                 |
+| `npm run gen:og`           | Regenerate the 1200×630 `public/og-cover.png` social card from `scripts/generate-og.ts`. |
+| `npm run verify:projects`  | Query public GitHub repository metadata for human review.                                |
+| `npm run check:spec`       | Validate `docs/project-spec.json` syntax.                                                |
+| `npm run format:check`     | Check Prettier formatting without modifying files.                                       |
+| `npm run format`           | Format project files with Prettier.                                                      |
 
 </details>
 
@@ -211,12 +212,12 @@ npm run preview
 
 Copy `.env.example` to `.env.local` for local development. For hosting or CI, configure the same variables in the build environment.
 
-| Variable | Description &amp; Behavior |
-| --- | --- |
-| `VITE_BASE_PATH` | Application base path (default: `/`). Use `/VALLIERFLUX/` for GitHub Pages project deployments. |
-| `VITE_SITE_URL` | Final public HTTPS URL (e.g., `https://yourdomain.com`). When empty, builds stay `noindex, nofollow` with no `canonical`, `og:url`, or `sitemap.xml`. |
-| `VITE_CONTACT_ENDPOINT` | Optional public form endpoint: `https://api.web3forms.com/submit` (Web3Forms) or `https://formspree.io/f/{id}` (Formspree). When empty, inputs stay editable with a persistent notice and disabled submit button. |
-| `VITE_CONTACT_ACCESS_KEY` | Public Web3Forms access key (an alias for the destination inbox, not a secret). Required only when the endpoint is Web3Forms. |
+| Variable                  | Description &amp; Behavior                                                                                                                                                                                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_BASE_PATH`          | Application base path (default: `/`). Use `/VALLIERFLUX/` for GitHub Pages project deployments.                                                                                                                                                             |
+| `VITE_SITE_URL`           | Final public HTTPS URL (e.g., `https://yourdomain.com`). When empty, builds stay `noindex, nofollow` with no `canonical`, `og:url`, or `sitemap.xml`.                                                                                                       |
+| `VITE_CONTACT_ENDPOINT`   | Optional public form endpoint: `https://api.web3forms.com/submit` (Web3Forms) or `https://formspree.io/f/{id}` (Formspree). When empty, inputs stay editable with a persistent notice and disabled submit button.                                           |
+| `VITE_CONTACT_ACCESS_KEY` | Public Web3Forms access key (an alias for the destination inbox, not a secret). Required only when the endpoint is Web3Forms. On GitHub Pages, store it as the `VITE_CONTACT_ACCESS_KEY` repository secret so the deploy workflow injects it at build time. |
 
 > [!WARNING]
 > **Security Note:** Every `VITE_` variable is embedded into the public client bundle. Never store GitHub tokens, passwords, private keys, or SMTP credentials in `VITE_` variables.
@@ -246,16 +247,16 @@ VALLIERFLUX/
 └── tests/                  # Unit, component, and E2E tests (Playwright + axe)
 ```
 
-| Content | File |
-| --- | --- |
-| Brand, slogan, hero copy, navigation, links, SEO | `src/content/site.ts` |
-| Bio, work experience, education | `src/content/profile.ts` |
-| Skill categories and technologies | `src/content/skills.ts` |
-| Services offered | `src/content/services.ts` |
-| Featured projects and verification evidence | `src/content/projects.ts` |
-| Palette, typography, spacing, tokens | `src/styles/tokens.css` |
-| Global styles, focus states, accessibility | `src/styles/global.css` |
-| VF favicon | `public/favicon.svg` |
+| Content                                          | File                      |
+| ------------------------------------------------ | ------------------------- |
+| Brand, slogan, hero copy, navigation, links, SEO | `src/content/site.ts`     |
+| Bio, work experience, education                  | `src/content/profile.ts`  |
+| Skill categories and technologies                | `src/content/skills.ts`   |
+| Services offered                                 | `src/content/services.ts` |
+| Featured projects and verification evidence      | `src/content/projects.ts` |
+| Palette, typography, spacing, tokens             | `src/styles/tokens.css`   |
+| Global styles, focus states, accessibility       | `src/styles/global.css`   |
+| VF favicon                                       | `public/favicon.svg`      |
 
 **Internal Docs:** `docs/project-spec.json` (architecture & contracts) · `docs/design-system.md` (UI guidelines) · `docs/content-sources.md` (content provenance) · `docs/privacy.md` (contact privacy notice).
 
@@ -295,7 +296,9 @@ npm run test:e2e
 npm run test:a11y
 npm run audit:lighthouse
 ```
+
     </td>
+
   </tr>
 </table>
 
@@ -307,7 +310,7 @@ npm run audit:lighthouse
   <tr>
     <td width="50%" valign="top">
       <h4>🐙 GitHub Pages</h4>
-      <p><code>.github/workflows/deploy.yml</code> automatically builds and publishes <code>main</code> with <code>VITE_BASE_PATH='/VALLIERFLUX/'</code>.</p>
+      <p><code>.github/workflows/deploy.yml</code> automatically builds and publishes <code>main</code> with <code>VITE_BASE_PATH='/VALLIERFLUX/'</code>, injecting the public Web3Forms endpoint and the <code>VITE_CONTACT_ACCESS_KEY</code> repository secret into the build.</p>
     </td>
     <td width="50%" valign="top">
       <h4>🌐 Netlify</h4>
@@ -402,12 +405,12 @@ O **VALLIER.FLUX** foi desenvolvido com identidade visual própria em preto e ro
   </tr>
 </table>
 
-| Camada | Tecnologias |
-| --- | --- |
-| **Interface** | `React 19` · `TypeScript 5.9 (strict)` · `Vite 7` · `CSS Modules` · `Lucide React` |
-| **Contato (opcional)** | `Web3Forms` (250/mês, grátis) · `Formspree` (50/mês, grátis) — `POST` JSON via HTTPS |
+| Camada                 | Tecnologias                                                                                                          |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Interface**          | `React 19` · `TypeScript 5.9 (strict)` · `Vite 7` · `CSS Modules` · `Lucide React`                                   |
+| **Contato (opcional)** | `Web3Forms` (250/mês, grátis) · `Formspree` (50/mês, grátis) — `POST` JSON via HTTPS                                 |
 | **Testes e Qualidade** | `Vitest` · `React Testing Library` · `Playwright` · `@axe-core/playwright` · `Lighthouse CI` · `ESLint` · `Prettier` |
-| **CI/CD e Hospedagem** | `GitHub Actions` (qualidade + deploy no GitHub Pages) · `Netlify` (`netlify.toml`) |
+| **CI/CD e Hospedagem** | `GitHub Actions` (qualidade + deploy no GitHub Pages) · `Netlify` (`netlify.toml`)                                   |
 
 <a id="pt-architecture"></a>
 
@@ -447,10 +450,10 @@ cp .env.example .env.local
 npm run dev
 ```
 
-*Roda em `http://127.0.0.1:5173`. No Windows (PowerShell), use `Copy-Item .env.example .env.local`. Nunca versione `.env.local` e reinicie o servidor ao alterar variáveis.*
-    </td>
-    <td width="50%" valign="top">
-      <h4>🏗️ Build de Produção e Preview</h4>
+_Roda em `http://127.0.0.1:5173`. No Windows (PowerShell), use `Copy-Item .env.example .env.local`. Nunca versione `.env.local` e reinicie o servidor ao alterar variáveis._
+</td>
+<td width="50%" valign="top">
+<h4>🏗️ Build de Produção e Preview</h4>
 
 ```sh
 # Executa typecheck, validação de conteúdo,
@@ -461,8 +464,9 @@ npm run build
 npm run preview
 ```
 
-*O preview local de produção roda em **`http://127.0.0.1:4173`**.*
-    </td>
+_O preview local de produção roda em **`http://127.0.0.1:4173`**._
+</td>
+
   </tr>
 </table>
 
@@ -471,24 +475,24 @@ npm run preview
 
 <br/>
 
-| Comando | Finalidade |
-| --- | --- |
-| `npm run dev` | Iniciar servidor de desenvolvimento Vite (`127.0.0.1:5173`). |
-| `npm run build` | Executar typecheck, validação de conteúdo, build cliente/SSR e pré-renderização. |
-| `npm run preview` | Servir localmente o build de produção em `http://127.0.0.1:4173`. |
-| `npm run lint` | Executar ESLint sem tolerância a avisos (`--max-warnings 0`). |
-| `npm run typecheck` | Verificar TypeScript sem emitir arquivos. |
-| `npm test` | Executar testes unitários e de componentes com Vitest. |
-| `npm run test:watch` | Executar Vitest em modo interativo. |
-| `npm run test:e2e` | Executar a suíte E2E com Playwright (Chromium, Firefox e WebKit). |
-| `npm run test:a11y` | Executar os testes E2E de acessibilidade com axe-core. |
-| `npm run audit:lighthouse` | Executar auditoria com Lighthouse CI. |
-| `npm run check:content` | Validar integridade do conteúdo e arquivos obrigatórios. |
-| `npm run gen:og` | Regerar a capa social 1200×630 em `public/og-cover.png` a partir de `scripts/generate-og.ts`. |
-| `npm run verify:projects` | Consultar metadados públicos de repositórios no GitHub para revisão humana. |
-| `npm run check:spec` | Verificar se `docs/project-spec.json` contém JSON válido. |
-| `npm run format:check` | Conferir formatação Prettier sem alterar arquivos. |
-| `npm run format` | Reformatar arquivos do projeto com Prettier. |
+| Comando                    | Finalidade                                                                                    |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
+| `npm run dev`              | Iniciar servidor de desenvolvimento Vite (`127.0.0.1:5173`).                                  |
+| `npm run build`            | Executar typecheck, validação de conteúdo, build cliente/SSR e pré-renderização.              |
+| `npm run preview`          | Servir localmente o build de produção em `http://127.0.0.1:4173`.                             |
+| `npm run lint`             | Executar ESLint sem tolerância a avisos (`--max-warnings 0`).                                 |
+| `npm run typecheck`        | Verificar TypeScript sem emitir arquivos.                                                     |
+| `npm test`                 | Executar testes unitários e de componentes com Vitest.                                        |
+| `npm run test:watch`       | Executar Vitest em modo interativo.                                                           |
+| `npm run test:e2e`         | Executar a suíte E2E com Playwright (Chromium, Firefox e WebKit).                             |
+| `npm run test:a11y`        | Executar os testes E2E de acessibilidade com axe-core.                                        |
+| `npm run audit:lighthouse` | Executar auditoria com Lighthouse CI.                                                         |
+| `npm run check:content`    | Validar integridade do conteúdo e arquivos obrigatórios.                                      |
+| `npm run gen:og`           | Regerar a capa social 1200×630 em `public/og-cover.png` a partir de `scripts/generate-og.ts`. |
+| `npm run verify:projects`  | Consultar metadados públicos de repositórios no GitHub para revisão humana.                   |
+| `npm run check:spec`       | Verificar se `docs/project-spec.json` contém JSON válido.                                     |
+| `npm run format:check`     | Conferir formatação Prettier sem alterar arquivos.                                            |
+| `npm run format`           | Reformatar arquivos do projeto com Prettier.                                                  |
 
 </details>
 
@@ -498,12 +502,12 @@ npm run preview
 
 Copie `.env.example` para `.env.local` no desenvolvimento local. Na hospedagem ou CI, configure as mesmas variáveis no ambiente de build.
 
-| Variável | Descrição e comportamento |
-| --- | --- |
-| `VITE_BASE_PATH` | Caminho base da aplicação (padrão: `/`). Para GitHub Pages em repositório de projeto, use `/VALLIERFLUX/`. |
-| `VITE_SITE_URL` | URL HTTPS pública definitiva (ex.: `https://seudominio.com`). Quando vazia, o build permanece `noindex, nofollow` e não emite `canonical`, `og:url` ou `sitemap.xml`. |
-| `VITE_CONTACT_ENDPOINT` | Endpoint público opcional: `https://api.web3forms.com/submit` (Web3Forms) ou `https://formspree.io/f/{id}` (Formspree). Quando vazio, o formulário permanece visível e editável, com aviso persistente e botão de envio desabilitado. |
-| `VITE_CONTACT_ACCESS_KEY` | Chave pública do Web3Forms (alias do e-mail de destino, não é segredo). Necessária apenas quando o endpoint é o Web3Forms. |
+| Variável                  | Descrição e comportamento                                                                                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `VITE_BASE_PATH`          | Caminho base da aplicação (padrão: `/`). Para GitHub Pages em repositório de projeto, use `/VALLIERFLUX/`.                                                                                                                                                   |
+| `VITE_SITE_URL`           | URL HTTPS pública definitiva (ex.: `https://seudominio.com`). Quando vazia, o build permanece `noindex, nofollow` e não emite `canonical`, `og:url` ou `sitemap.xml`.                                                                                        |
+| `VITE_CONTACT_ENDPOINT`   | Endpoint público opcional: `https://api.web3forms.com/submit` (Web3Forms) ou `https://formspree.io/f/{id}` (Formspree). Quando vazio, o formulário permanece visível e editável, com aviso persistente e botão de envio desabilitado.                        |
+| `VITE_CONTACT_ACCESS_KEY` | Chave pública do Web3Forms (alias do e-mail de destino, não é segredo). Necessária apenas quando o endpoint é o Web3Forms. No GitHub Pages, cadastre-a como secret `VITE_CONTACT_ACCESS_KEY` do repositório para que o workflow de deploy a injete no build. |
 
 > [!WARNING]
 > **Atenção:** Toda variável com prefixo `VITE_` é incorporada ao bundle público do navegador. Nunca coloque tokens do GitHub, senhas, chaves privadas ou credenciais SMTP em variáveis `VITE_`.
@@ -533,16 +537,16 @@ VALLIERFLUX/
 └── tests/                  # Testes unitários, de componentes e E2E (Playwright + axe)
 ```
 
-| Conteúdo | Arquivo |
-| --- | --- |
-| Marca, slogan, textos principais, navegação, links e SEO | `src/content/site.ts` |
-| Apresentação pessoal, experiência e formação | `src/content/profile.ts` |
-| Categorias e tecnologias | `src/content/skills.ts` |
-| Serviços oferecidos | `src/content/services.ts` |
-| Projetos em destaque e evidências | `src/content/projects.ts` |
-| Paleta, tipografia, espaçamento e tokens | `src/styles/tokens.css` |
-| Estilos globais, foco e acessibilidade | `src/styles/global.css` |
-| Favicon VF | `public/favicon.svg` |
+| Conteúdo                                                 | Arquivo                   |
+| -------------------------------------------------------- | ------------------------- |
+| Marca, slogan, textos principais, navegação, links e SEO | `src/content/site.ts`     |
+| Apresentação pessoal, experiência e formação             | `src/content/profile.ts`  |
+| Categorias e tecnologias                                 | `src/content/skills.ts`   |
+| Serviços oferecidos                                      | `src/content/services.ts` |
+| Projetos em destaque e evidências                        | `src/content/projects.ts` |
+| Paleta, tipografia, espaçamento e tokens                 | `src/styles/tokens.css`   |
+| Estilos globais, foco e acessibilidade                   | `src/styles/global.css`   |
+| Favicon VF                                               | `public/favicon.svg`      |
 
 **Referências Internas:** `docs/project-spec.json` (especificação e contratos) · `docs/design-system.md` (diretrizes visuais) · `docs/content-sources.md` (proveniência de conteúdo) · `docs/privacy.md` (aviso de privacidade do contato).
 
@@ -582,7 +586,9 @@ npm run test:e2e
 npm run test:a11y
 npm run audit:lighthouse
 ```
+
     </td>
+
   </tr>
 </table>
 
@@ -594,7 +600,7 @@ npm run audit:lighthouse
   <tr>
     <td width="50%" valign="top">
       <h4>🐙 GitHub Pages</h4>
-      <p>O workflow <code>.github/workflows/deploy.yml</code> publica automaticamente a branch <code>main</code> no GitHub Pages com <code>VITE_BASE_PATH='/VALLIERFLUX/'</code>.</p>
+      <p>O workflow <code>.github/workflows/deploy.yml</code> publica automaticamente a branch <code>main</code> no GitHub Pages com <code>VITE_BASE_PATH='/VALLIERFLUX/'</code>, injetando o endpoint público do Web3Forms e o secret <code>VITE_CONTACT_ACCESS_KEY</code> do repositório no build.</p>
     </td>
     <td width="50%" valign="top">
       <h4>🌐 Netlify</h4>

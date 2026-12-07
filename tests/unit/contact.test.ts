@@ -37,6 +37,7 @@ describe('submitContactForm', () => {
       access_key: 'chave-publica',
       name: 'Ada Lovelace',
       email: 'ada@example.com',
+      replyto: 'ada@example.com',
     });
   });
 

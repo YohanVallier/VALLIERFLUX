@@ -2,7 +2,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { caseStudies } from '../src/content/case-studies';
-import { seo } from '../src/content/site';
+import { siteCopy } from '../src/content/site';
+import type { Locale } from '../src/types/content';
 
 function resolveValidSiteUrl(raw: string | undefined): string | null {
   const trimmed = raw?.trim();
@@ -59,6 +60,9 @@ interface PrerenderPage {
   title: string;
   description: string;
   ogType: 'website' | 'article';
+  locale: Locale;
+  /** Caminhos equivalentes nos dois idiomas, para hreflang quando há domínio. */
+  alternatePaths: Record<Locale, string>;
 }
 
 async function prerender(): Promise<void> {
@@ -89,22 +93,37 @@ async function prerender(): Promise<void> {
   const imageFile = hasOgCover ? 'og-cover.png' : 'favicon.svg';
   const imageUrl = siteUrl ? `${siteUrl}/${imageFile}` : `${basePath}${imageFile}`;
 
-  const pages: PrerenderPage[] = [
-    {
-      path: '/',
-      outputFile: 'index.html',
-      title: seo.title,
-      description: seo.description,
+  const pages: PrerenderPage[] = [];
+
+  for (const locale of ['pt', 'en'] as const) {
+    const copy = siteCopy[locale];
+    const prefix = locale === 'en' ? 'en/' : '';
+
+    pages.push({
+      path: `/${prefix}`,
+      outputFile: `${prefix}index.html`,
+      title: copy.seo.title,
+      description: copy.seo.description,
       ogType: 'website',
-    },
-    ...caseStudies.map((study) => ({
-      path: `/projetos/${study.id}/`,
-      outputFile: `projetos/${study.id}/index.html`,
-      title: `${study.title} | VALLIER FLUX`,
-      description: study.description,
-      ogType: 'article' as const,
-    })),
-  ];
+      locale,
+      alternatePaths: { pt: '/', en: '/en/' },
+    });
+
+    for (const study of caseStudies[locale]) {
+      pages.push({
+        path: `/${prefix}projetos/${study.id}/`,
+        outputFile: `${prefix}projetos/${study.id}/index.html`,
+        title: `${study.title} | VALLIER FLUX`,
+        description: study.description,
+        ogType: 'article',
+        locale,
+        alternatePaths: {
+          pt: `/projetos/${study.id}/`,
+          en: `/en/projetos/${study.id}/`,
+        },
+      });
+    }
+  }
 
   const publishedUrls: string[] = [];
   let homeHtml = '';
@@ -127,6 +146,11 @@ async function prerender(): Promise<void> {
     html = setMetaTag(html, 'property', 'og:type', page.ogType);
     html = setMetaTag(html, 'property', 'og:image', imageUrl);
     html = setMetaTag(html, 'name', 'twitter:image', imageUrl);
+    html = setMetaTag(html, 'property', 'og:locale', siteCopy[page.locale].seo.locale);
+    html = html.replace(
+      '<html lang="pt-BR">',
+      `<html lang="${siteCopy[page.locale].seo.language}">`,
+    );
     // Páginas internas ficam em subdiretórios: o caminho relativo do favicon quebraria.
     html = html.replace('href="./favicon.svg"', `href="${basePath}favicon.svg"`);
 
@@ -137,9 +161,16 @@ async function prerender(): Promise<void> {
         /<meta name="robots" content="[^"]*" data-prerender="robots" \/>/,
         '<meta name="robots" content="index, follow" data-prerender="robots" />',
       );
+      const alternateLines = [
+        `<link rel="alternate" hreflang="pt-BR" href="${siteUrl}${page.alternatePaths.pt}" />`,
+        `<link rel="alternate" hreflang="en" href="${siteUrl}${page.alternatePaths.en}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${siteUrl}${page.alternatePaths.pt}" />`,
+      ]
+        .map((line) => `    ${line}\n`)
+        .join('');
       html = html.replace(
         '  </head>',
-        `    <link rel="canonical" href="${canonicalUrl}" />\n    <meta property="og:url" content="${canonicalUrl}" />\n  </head>`,
+        `    <link rel="canonical" href="${canonicalUrl}" />\n    <meta property="og:url" content="${canonicalUrl}" />\n${alternateLines}  </head>`,
       );
     }
 

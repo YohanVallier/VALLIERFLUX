@@ -1,5 +1,7 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
-import { contact, siteConfig } from '../../content/site';
+import { siteConfig, siteCopy } from '../../content/site';
+import { uiCopy } from '../../content/ui';
+import { useLocale } from '../../i18n/locale';
 import { Container } from '../ui/Container';
 import { SectionHeading } from '../ui/SectionHeading';
 import { ContactForm } from './ContactForm';
@@ -16,14 +18,17 @@ export function Contact({
   githubUrl = siteConfig.github,
   linkedinUrl = siteConfig.linkedin,
 }: ContactProps) {
+  const locale = useLocale();
+  const copy = siteCopy[locale].contact;
+  const ui = uiCopy[locale];
   return (
     <section id="contato" aria-labelledby="contato-heading" className={styles.section}>
       <Container>
         <SectionHeading
           id="contato-heading"
-          eyebrow="06 / Contato"
-          title={contact.title}
-          description={contact.description}
+          eyebrow={ui.contact.eyebrow}
+          title={copy.title}
+          description={copy.description}
         />
 
         <div className={styles.grid}>
@@ -31,11 +36,9 @@ export function Contact({
             <ContactForm />
           </div>
 
-          <aside className={styles.channels} aria-label="Canais diretos de contato">
-            <h3>Canais diretos</h3>
-            <p className={styles.channelsLead}>
-              Prefere falar diretamente? Utilize um dos canais oficiais abaixo.
-            </p>
+          <aside className={styles.channels} aria-label={ui.contact.channelsAria}>
+            <h3>{ui.contact.channelsTitle}</h3>
+            <p className={styles.channelsLead}>{ui.contact.channelsLead}</p>
             <ul className={styles.channelList}>
               <li>
                 <a href={`mailto:${email}`} className={styles.channelLink}>
@@ -43,7 +46,7 @@ export function Contact({
                     <Mail size={20} />
                   </span>
                   <span className={styles.channelMeta}>
-                    <span className={styles.channelLabel}>E-mail</span>
+                    <span className={styles.channelLabel}>{ui.form.email}</span>
                     <span className={styles.channelValue}>{email}</span>
                   </span>
                   <ArrowUpRight className={styles.channelArrow} size={18} aria-hidden="true" />

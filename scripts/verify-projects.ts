@@ -1,5 +1,8 @@
 import { pathToFileURL } from 'node:url';
-import { projects } from '../src/content/projects';
+import { projectsByLocale } from '../src/content/projects';
+import type { Project } from '../src/types/content';
+
+const projects = projectsByLocale.pt;
 
 const API_ORIGIN = 'https://api.github.com';
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
@@ -180,7 +183,7 @@ function readSource(data: unknown, repositoryUrl: string, commit: string): Sourc
 }
 
 export async function collectRepository(
-  project: (typeof projects)[number],
+  project: Project,
   token: string | undefined,
   fetcher: typeof fetch = fetch,
 ): Promise<RepositoryReport> {

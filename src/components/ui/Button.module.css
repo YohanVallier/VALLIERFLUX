@@ -15,7 +15,11 @@
   text-align: center;
   text-decoration: none;
   overflow-wrap: anywhere;
-  transition: background-color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-normal), transform var(--duration-fast);
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    box-shadow var(--duration-normal),
+    transform var(--duration-fast);
 }
 
 .button svg {
@@ -26,7 +30,7 @@
 
 .primary {
   background: var(--color-primary-strong);
-  color: var(--color-text);
+  color: var(--color-on-primary);
   border-color: var(--color-primary-strong);
 }
 
@@ -58,7 +62,6 @@
 
 .button:active:not(:disabled) {
   transform: translateY(1px);
-  color: var(--color-text);
 }
 
 .button:disabled {
@@ -69,10 +72,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button:active:not(:disabled) { transform: none; }
+  .button:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 @media (forced-colors: active) {
-  .button { border-color: ButtonText; }
-  .button:disabled { color: GrayText; border-color: GrayText; }
+  .button {
+    border-color: ButtonText;
+  }
+  .button:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
 }

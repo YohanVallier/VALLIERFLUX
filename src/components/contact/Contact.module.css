@@ -1,6 +1,6 @@
 .section {
   padding-block: var(--section-space);
-  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
 }
 
 .grid {

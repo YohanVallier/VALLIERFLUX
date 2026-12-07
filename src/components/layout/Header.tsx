@@ -1,27 +1,46 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { brandIdentity, navigation } from '../../content/site';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { brandIdentity, siteCopy } from '../../content/site';
+import { uiCopy } from '../../content/ui';
 import type { SectionId } from '../../types/content';
+import { alternateLocale, useLocale } from '../../i18n/locale';
 import { useActiveSection } from '../../hooks/useActiveSection';
+import { useTheme } from '../../hooks/useTheme';
+import { homeHref } from '../../lib/routes';
 import { Container } from '../ui/Container';
 import styles from './Header.module.css';
 
-const sectionIds = navigation.map(({ id }) => id);
+const sectionIds = siteCopy.pt.navigation.map(({ id }) => id);
 const desktopQuery = '(min-width: 72rem)';
 
 export interface HeaderProps {
   /** Quando definido, os links apontam para a home nesse caminho (páginas internas). */
   homeHref?: string;
+  /** Destino explícito do seletor de idioma na página atual. */
+  alternateHref?: string;
 }
 
-export function Header({ homeHref }: HeaderProps = {}) {
-  const sectionHref = (id: SectionId) => (homeHref ? `${homeHref}#${id}` : `#${id}`);
+export function Header({ homeHref: homePath, alternateHref }: HeaderProps = {}) {
+  const locale = useLocale();
+  const copy = siteCopy[locale];
+  const ui = uiCopy[locale];
+  const sectionHref = (id: SectionId) => (homePath ? `${homePath}#${id}` : `#${id}`);
 
   const [isOpen, setIsOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const activeSection = useActiveSection(sectionIds);
+  const { theme, toggleTheme } = useTheme();
+
+  const themeActionLabel = theme === 'light' ? ui.header.themeDark : ui.header.themeLight;
+  const alternate = alternateLocale(locale);
+  const languageHref =
+    alternateHref ??
+    `${homeHref(import.meta.env.BASE_URL, alternate)}#${activeSection ?? sectionIds[0]}`;
+  const languageLabel = `${ui.header.language}: ${
+    alternate === 'en' ? ui.header.english : ui.header.portuguese
+  }`;
 
   useEffect(() => {
     const media = window.matchMedia(desktopQuery);
@@ -76,7 +95,7 @@ export function Header({ homeHref }: HeaderProps = {}) {
           className={styles.brand}
           href={sectionHref('inicio')}
           onClick={() => closeAfterNavigation('inicio')}
-          aria-label={`${brandIdentity.wordmark} — Início`}
+          aria-label={`${brandIdentity.wordmark} — ${ui.header.brandHomeLabel}`}
         >
           <span className={styles.symbol} aria-hidden="true">
             {brandIdentity.symbol}
@@ -85,24 +104,49 @@ export function Header({ homeHref }: HeaderProps = {}) {
             VALLIER<span className={styles.accent}>.</span>FLUX
           </span>
         </a>
-        <button
-          ref={triggerRef}
-          type="button"
-          className={styles.toggle}
-          aria-expanded={isOpen}
-          aria-controls={isDesktop ? undefined : 'primary-navigation'}
-          aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
-          onClick={() => setIsOpen((open) => !open)}
-        >
-          {isOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
-        </button>
+        <div className={styles.actions}>
+          <a
+            className={styles.locale}
+            href={languageHref}
+            hrefLang={alternate === 'en' ? 'en' : 'pt-BR'}
+            lang={alternate === 'en' ? 'en' : 'pt-BR'}
+            aria-label={languageLabel}
+            title={languageLabel}
+          >
+            {alternate === 'en' ? 'EN' : 'PT'}
+          </a>
+          <button
+            type="button"
+            className={styles.theme}
+            aria-label={themeActionLabel}
+            title={themeActionLabel}
+            onClick={toggleTheme}
+          >
+            {theme === 'light' ? (
+              <Moon aria-hidden="true" size={20} strokeWidth={1.75} />
+            ) : (
+              <Sun aria-hidden="true" size={20} strokeWidth={1.75} />
+            )}
+          </button>
+          <button
+            ref={triggerRef}
+            type="button"
+            className={styles.toggle}
+            aria-expanded={isOpen}
+            aria-controls={isDesktop ? undefined : 'primary-navigation'}
+            aria-label={isOpen ? ui.header.closeMenu : ui.header.openMenu}
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            {isOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+          </button>
+        </div>
         <nav
           ref={navRef}
           id="primary-navigation"
           className={styles.navigation}
           data-open={isOpen}
           inert={!isDesktop && !isOpen}
-          aria-label="Navegação principal"
+          aria-label={ui.header.navigationLabel}
           onBlur={(event) => {
             if (
               !event.currentTarget.contains(event.relatedTarget) &&
@@ -113,7 +157,7 @@ export function Header({ homeHref }: HeaderProps = {}) {
           }}
         >
           <ul>
-            {navigation.map(({ id, label }) => (
+            {copy.navigation.map(({ id, label }) => (
               <li key={id}>
                 <a
                   href={sectionHref(id)}
