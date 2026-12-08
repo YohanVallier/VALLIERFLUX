@@ -5,6 +5,7 @@ import { findCaseStudy } from '../../content/case-studies';
 import { uiCopy } from '../../content/ui';
 import { useLocale } from '../../i18n/locale';
 import { caseStudyHref } from '../../lib/routes';
+import { updateSpotlight } from '../../lib/spotlight';
 import { Button } from '../ui/Button';
 import styles from './ProjectCard.module.css';
 
@@ -20,7 +21,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const caseStudy = findCaseStudy(project.id, locale);
   const studyHref = caseStudy ? caseStudyHref(import.meta.env.BASE_URL, project.id, locale) : null;
   return (
-    <article className={styles.card} aria-labelledby={titleId}>
+    <article className={styles.card} aria-labelledby={titleId} onPointerMove={updateSpotlight}>
       <div className={styles.top}>
         <FolderGit2 size={28} aria-hidden="true" />
         <span>

@@ -18,6 +18,7 @@ import { Button } from '../ui/Button';
 import { Container } from '../ui/Container';
 import { SectionHeading } from '../ui/SectionHeading';
 import { useReveal } from '../../hooks/useReveal';
+import { updateSpotlight } from '../../lib/spotlight';
 import styles from './Services.module.css';
 
 type ServiceIconId = ServiceContent['iconId'];
@@ -58,7 +59,7 @@ export function Services() {
           {copy.services.map((service) => {
             const Icon = resolveServiceIcon(service.iconId);
             return (
-              <article className={styles.card} key={service.id}>
+              <article className={styles.card} key={service.id} onPointerMove={updateSpotlight}>
                 <span className={styles.icon}>
                   <Icon size={24} aria-hidden="true" />
                 </span>

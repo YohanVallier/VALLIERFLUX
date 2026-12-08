@@ -9,12 +9,57 @@
   gap: var(--space-5);
 }
 .card {
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   padding: var(--space-6);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-background);
-  transition: border-color var(--duration-normal);
+  transition:
+    border-color var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+.card::before {
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    color-mix(in srgb, var(--color-primary-light) 12%, transparent),
+    transparent 65%
+  );
+}
+.card::after {
+  inset: -1px;
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    color-mix(in srgb, var(--color-primary-light) 85%, transparent),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
 }
 .icon {
   display: inline-flex;
@@ -24,6 +69,10 @@
   border-radius: var(--radius-sm);
   color: var(--color-primary-light);
   background: var(--color-surface-raised);
+  transition:
+    border-color var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
 }
 .card h3 {
   font-size: var(--text-lg);
@@ -37,6 +86,33 @@
 @media (hover: hover) {
   .card:hover {
     border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-card), var(--shadow-glow);
+    transform: translateY(-4px);
+  }
+  .card:hover::before,
+  .card:hover::after {
+    opacity: 1;
+  }
+  .card:hover .icon {
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .card:hover .icon {
+    transform: none;
+  }
+  .card::before,
+  .card::after {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .card::before,
+  .card::after {
+    display: none;
   }
 }
 @media (min-width: 40rem) {

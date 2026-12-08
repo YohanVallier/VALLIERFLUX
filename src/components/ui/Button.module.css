@@ -26,12 +26,30 @@
   width: 1.125rem;
   height: 1.125rem;
   flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   background: var(--color-primary-strong);
   color: var(--color-on-primary);
   border-color: var(--color-primary-strong);
+}
+
+.primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgb(255 255 255 / 22%) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
 }
 
 .secondary {
@@ -53,15 +71,36 @@
     box-shadow: var(--shadow-glow);
   }
 
+  .primary:hover:not(:disabled)::after {
+    animation: button-shimmer 650ms var(--ease-out);
+  }
+
   .secondary:hover:not(:disabled),
   .ghost:hover:not(:disabled) {
     background: var(--color-surface-raised);
     border-color: var(--color-primary-light);
   }
+
+  .button:hover:not(:disabled) svg {
+    transform: translateX(3px);
+  }
+
+  .button[target='_blank']:hover:not(:disabled) svg {
+    transform: translate(2px, -2px);
+  }
 }
 
 .button:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.98);
+}
+
+@keyframes button-shimmer {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
 }
 
 .button:disabled {
@@ -72,12 +111,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button:active:not(:disabled) {
+  .button:active:not(:disabled),
+  .button:hover:not(:disabled) svg,
+  .button[target='_blank']:hover:not(:disabled) svg {
     transform: none;
+  }
+
+  .primary::after {
+    display: none;
   }
 }
 
 @media (forced-colors: active) {
+  .primary::after {
+    display: none;
+  }
   .button {
     border-color: ButtonText;
   }

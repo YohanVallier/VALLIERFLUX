@@ -17,6 +17,6 @@
 
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', theme === 'light' ? '#F7F5FB' : '#08060D');
+    meta.setAttribute('content', theme === 'light' ? '#C7C2D1' : '#08060D');
   }
 })();

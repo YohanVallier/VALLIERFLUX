@@ -1,4 +1,6 @@
 .card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -7,7 +9,50 @@
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
-  transition: border-color var(--duration-normal);
+  transition:
+    border-color var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+.card::before {
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    color-mix(in srgb, var(--color-primary-light) 12%, transparent),
+    transparent 65%
+  );
+}
+.card::after {
+  inset: -1px;
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    color-mix(in srgb, var(--color-primary-light) 85%, transparent),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
 }
 .card:focus-within {
   border-color: var(--color-primary-light);
@@ -85,5 +130,36 @@
 @media (hover: hover) {
   .card:hover {
     border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-card), var(--shadow-glow);
+    transform: translateY(-4px);
+  }
+  .card:hover::before,
+  .card:hover::after {
+    opacity: 1;
+  }
+  .card:hover .actions a svg {
+    transform: translateX(3px);
+  }
+  .card:hover .actions a[target='_blank'] svg {
+    transform: translate(2px, -2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    transform: none;
+  }
+  .card::before,
+  .card::after {
+    display: none;
+  }
+  .card:hover .actions a svg,
+  .card:hover .actions a[target='_blank'] svg {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .card::before,
+  .card::after {
+    display: none;
   }
 }

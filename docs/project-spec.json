@@ -281,7 +281,7 @@
         "Data Science":["Python","Pandas","NumPy","Análise e tratamento de dados","Power BI","Excel","Machine Learning em desenvolvimento"],
         "Automação e Integrações":["Automação de processos","n8n","Web Scraping","Integrações e APIs","OpenPyXL"],
         "Front-end":["HTML","CSS","JavaScript","React","Landing Pages"],
-        "Back-end":["Python","PHP","Desenvolvimento de aplicações web"],
+        "Back-end":["Python","Desenvolvimento de aplicações web"],
         "Banco de Dados":["SQL","Bancos de dados"],
         "Ferramentas e Infraestrutura":["Git","GitHub","WordPress","Infraestrutura básica","QA e testes de software"]
       },

@@ -5,6 +5,18 @@ export type Theme = 'light' | 'dark';
 export const themeStorageKey = 'vallierflux-theme';
 
 const lightSchemeQuery = '(prefers-color-scheme: light)';
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+const themeTransitionMs = 280;
+
+let themeTransitionTimer: number | null = null;
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia(reducedMotionQuery).matches
+  );
+}
 
 function isTheme(value: string | null): value is Theme {
   return value === 'light' || value === 'dark';
@@ -31,12 +43,24 @@ function currentTheme(): Theme {
 }
 
 /** Aplica o tema no documento e atualiza a cor da barra do navegador. */
-export function applyTheme(theme: Theme): void {
-  document.documentElement.dataset.theme = theme;
+export function applyTheme(theme: Theme, options?: { animate?: boolean }): void {
+  const root = document.documentElement;
+  if (options?.animate && !prefersReducedMotion()) {
+    if (themeTransitionTimer !== null) {
+      window.clearTimeout(themeTransitionTimer);
+    }
+    root.dataset.themeTransition = 'active';
+    themeTransitionTimer = window.setTimeout(() => {
+      delete root.dataset.themeTransition;
+      themeTransitionTimer = null;
+    }, themeTransitionMs);
+  }
+
+  root.dataset.theme = theme;
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', theme === 'light' ? '#F7F5FB' : '#08060D');
+    meta.setAttribute('content', theme === 'light' ? '#C7C2D1' : '#08060D');
   }
 }
 
@@ -56,7 +80,7 @@ export function useTheme() {
     function handleChange(event: MediaQueryListEvent) {
       if (readStoredTheme()) return;
       const next: Theme = event.matches ? 'light' : 'dark';
-      applyTheme(next);
+      applyTheme(next, { animate: true });
       setTheme(next);
     }
 
@@ -67,7 +91,7 @@ export function useTheme() {
   const toggleTheme = useCallback(() => {
     setTheme((current) => {
       const next: Theme = current === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
+      applyTheme(next, { animate: true });
       try {
         window.localStorage.setItem(themeStorageKey, next);
       } catch {

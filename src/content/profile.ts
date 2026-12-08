@@ -16,7 +16,7 @@ export const profileCopy: Record<Locale, { title: string; paragraphs: string[] }
     title: 'Sobre Mim',
     paragraphs: [
       'Sou estudante de Ciência de Dados e desenvolvedor interessado em tecnologia, inovação e desenvolvimento de soluções digitais. Tenho experiência prática com Python, análise e tratamento de dados, automação de processos e integração de ferramentas, buscando transformar tarefas complexas e repetitivas em soluções mais eficientes.',
-      'Também atuo na área de desenvolvimento Full Stack, trabalhando com tecnologias como JavaScript, HTML, CSS, React e PHP, além de explorar o desenvolvimento mobile, criação de Landing Pages e personalização e manutenção de sites WordPress.',
+      'Também atuo na área de desenvolvimento Full Stack, trabalhando com tecnologias como JavaScript, HTML, CSS e React, além de explorar o desenvolvimento mobile, criação de Landing Pages e personalização e manutenção de sites WordPress.',
       'Tenho interesse também em infraestrutura básica, configuração de ambientes, controle de versão e QA (Quality Assurance), incluindo testes, identificação de falhas e validação de funcionalidades.',
       'Gosto de aprender novas tecnologias, desenvolver projetos práticos e explorar diferentes abordagens para resolver problemas. Busco constantemente aprimorar minhas habilidades técnicas, aplicando boas práticas de programação, organização de código e documentação.',
       'Meu objetivo é desenvolver soluções completas, unindo desenvolvimento de software, ciência de dados e automação para atender às necessidades de empresas e profissionais.',
@@ -26,7 +26,7 @@ export const profileCopy: Record<Locale, { title: string; paragraphs: string[] }
     title: 'About Me',
     paragraphs: [
       'I am a Data Science student and developer interested in technology, innovation and building digital solutions. I have hands-on experience with Python, data analysis and cleaning, process automation and tool integration, always looking to turn complex, repetitive tasks into more efficient solutions.',
-      'I also work in Full Stack development with technologies such as JavaScript, HTML, CSS, React and PHP, while exploring mobile development, landing page creation and the customization and maintenance of WordPress sites.',
+      'I also work in Full Stack development with technologies such as JavaScript, HTML, CSS and React, while exploring mobile development, landing page creation and the customization and maintenance of WordPress sites.',
       'I am also interested in basic infrastructure, environment setup, version control and QA (Quality Assurance), including testing, issue identification and feature validation.',
       'I enjoy learning new technologies, building practical projects and exploring different approaches to solving problems. I constantly seek to improve my technical skills by applying good programming practices, code organization and documentation.',
       'My goal is to build complete solutions, combining software development, data science and automation to meet the needs of companies and professionals.',
