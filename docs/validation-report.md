@@ -108,7 +108,7 @@ Não há endpoint, aprovação de provedor, destinatário, aviso de privacidade 
 
 **Severidade:** pendência de conteúdo.
 
-DataForge e AutomatedDataPipeline não foram consultados nesta validação. É aceitável manter campos desconhecidos e aviso público de verificação pendente, conforme os contratos, mas essa apresentação precisa ser conferida no produto final. Não há autorização para preencher lacunas por inferência.
+Os projetos em destaque devem refletir apenas fontes revisadas. É aceitável manter campos desconhecidos e aviso público de verificação pendente, conforme os contratos, mas essa apresentação precisa ser conferida no produto final. Não há autorização para preencher lacunas por inferência.
 
 ## 6. Registro de comandos
 

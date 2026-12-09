@@ -53,96 +53,6 @@ export const projectVerificationLabels: Record<
  */
 const projectBases: ProjectBase[] = [
   {
-    id: 'dataforge',
-    name: 'DataForge',
-    repositoryUrl: 'https://github.com/YohanVallier/DataForge',
-    verificationStatus: 'verified',
-    technologies: [
-      'Python 3.10+',
-      'Pandas',
-      'NumPy',
-      'Scikit-learn',
-      'XGBoost',
-      'SQLAlchemy',
-      'PyArrow (Parquet)',
-      'OpenPyXL',
-      'Matplotlib',
-      'Seaborn',
-      'Plotly',
-      'Streamlit',
-      'Requests',
-      'BeautifulSoup4',
-      'Pytest',
-      'GitHub Actions',
-    ],
-    evidence: [
-      {
-        sourceType: 'repository',
-        sourceUrl: 'https://github.com/YohanVallier/DataForge',
-        commitSha: null,
-        checkedAt: '2026-11-21T09:46:00Z',
-        notes:
-          'Informações verificadas diretamente a partir do código-fonte, pyproject.toml, README.md, config/settings.py e workflows CI do repositório.',
-      },
-    ],
-  },
-  {
-    id: 'automated-data-pipeline',
-    name: 'AutomatedDataPipeline',
-    repositoryUrl: 'https://github.com/YohanVallier/AutomatedDataPipeline',
-    verificationStatus: 'verified',
-    technologies: [
-      'Python 3.10+',
-      'Pandas',
-      'OpenPyXL',
-      'python-dotenv',
-      'Pytest',
-      'Ruff',
-      'Mypy',
-      'GitHub Actions',
-    ],
-    evidence: [
-      {
-        sourceType: 'repository',
-        sourceUrl: 'https://github.com/YohanVallier/AutomatedDataPipeline',
-        commitSha: null,
-        checkedAt: '2026-11-21T09:50:00Z',
-        notes:
-          'Informações verificadas diretamente a partir do código-fonte, pyproject.toml, README.md, config/settings.py e workflows CI do repositório.',
-      },
-    ],
-  },
-  {
-    id: 'beacon-ops',
-    name: 'BeaconOps',
-    repositoryUrl: 'https://github.com/YohanVallier/BeaconOps',
-    verificationStatus: 'verified',
-    technologies: [
-      'Python 3.11+',
-      'FastAPI',
-      'Uvicorn',
-      'Pydantic',
-      'HTTPX',
-      'SQLAlchemy',
-      'APScheduler',
-      'Pytest',
-      'Ruff',
-      'MyPy',
-      'Docker',
-      'GitHub Actions',
-    ],
-    evidence: [
-      {
-        sourceType: 'repository',
-        sourceUrl: 'https://github.com/YohanVallier/BeaconOps',
-        commitSha: null,
-        checkedAt: '2026-11-21T09:52:00Z',
-        notes:
-          'Informações verificadas diretamente a partir do código-fonte (src/beaconops), pyproject.toml, Dockerfile, docker-compose.yml, README.md e workflows CI do repositório.',
-      },
-    ],
-  },
-  {
     id: 'vallier-flux',
     name: 'VALLIERFLUX',
     repositoryUrl: 'https://github.com/YohanVallier/VALLIERFLUX',
@@ -168,30 +78,6 @@ const projectBases: ProjectBase[] = [
         checkedAt: '2026-11-23T10:43:00Z',
         notes:
           'Informações verificadas diretamente no código-fonte (package.json, src/, scripts/prerender.ts, tests/, netlify.toml e .github/workflows/).',
-      },
-    ],
-  },
-  {
-    id: 'freelance-hunter',
-    name: 'freelance_hunter',
-    repositoryUrl: 'https://github.com/YohanVallier/freelance_hunter',
-    verificationStatus: 'verified',
-    technologies: [
-      'Python 3.11+',
-      'SQLAlchemy',
-      'SQLite',
-      'Pydantic',
-      'pydantic-settings',
-      'Pytest',
-    ],
-    evidence: [
-      {
-        sourceType: 'repository',
-        sourceUrl: 'https://github.com/YohanVallier/freelance_hunter',
-        commitSha: null,
-        checkedAt: '2026-12-06T15:11:20Z',
-        notes:
-          'Informações verificadas a partir do README.md, da árvore de arquivos e das estatísticas de linguagens retornadas pela API do GitHub.',
       },
     ],
   },
@@ -233,52 +119,6 @@ const projectBases: ProjectBase[] = [
 
 const projectText: Record<Locale, Record<string, ProjectText>> = {
   pt: {
-    dataforge: {
-      summary:
-        'Framework modular em Python (DataScienceProfessionalPortfolio, v0.1.0) para construção de projetos de Ciência de Dados, reunindo blocos reutilizáveis para manipulação tabular, pipelines ETL, modelagem de machine learning, visualização de dados e CLI.',
-      problem:
-        'Elimina a repetição de código estrutural (boilerplate) e a fragmentação comum em notebooks monolíticos de Ciência de Dados, oferecendo uma base padronizada, testável e pronta para produção com separação de responsabilidades, configuração centralizada e logs estruturados.',
-      features: [
-        'Leitura, escrita e limpeza não destrutiva de dados em CSV e Parquet com normalização de colunas, remoção de duplicatas e 6 estratégias para valores ausentes',
-        'Treinamento e avaliação de modelos de classificação e regressão (regressão linear/logística, árvore de decisão, random forest e gradient boosting) com validação cruzada k-fold',
-        'Pipelines ETL encadeáveis (extract, transform, load) entre CSV, Parquet e bancos SQL via SQLAlchemy com suporte a etapas customizadas e métricas de execução',
-        'Geração de gráficos estáticos (Matplotlib/Seaborn) e interativos (Plotly) para distribuições, matrizes de correlação, categorias agregadas e séries temporais',
-        'Interface de linha de comando (data-science-portfolio info e etl) e configuração imutável via variáveis de ambiente sem credenciais hardcoded',
-      ],
-      technicalHighlight:
-        'Arquitetura modular desacoplada (core, services, visualization, utils e config) em layout src/ (PEP 621), com tipagem estática, configuração imutável via dataclass(frozen=True), logging estruturado sem print e CI no GitHub Actions testando Python 3.10, 3.11 e 3.12.',
-    },
-    'automated-data-pipeline': {
-      summary:
-        'Pipeline local de automação via CLI em Python que varre diretórios de entrada, normaliza colunas, datas e valores monetários de arquivos Excel (.xlsx) e CSV (.csv) de múltiplas filiais, trata valores ausentes e exporta um relatório Excel consolidado com múltiplas abas e log de auditoria.',
-      problem:
-        'Elimina cerca de 8 horas semanais gastas na consolidação manual de planilhas de vendas e estoque de diferentes filiais, resolvendo problemas de formatação inconsistente, nomes de colunas divergentes, valores ausentes e tipos de dados incorretos (datas como texto e moedas com símbolos).',
-      features: [
-        'Varredura automática de arquivos .xlsx e .csv com detecção de delimitador e fallback entre múltiplos encodings (UTF-8, UTF-8-SIG e Latin-1)',
-        'Normalização de colunas para snake_case sem acentos e mapeamento de sinônimos entre filiais, além de conversão vetorizada de datas e valores monetários',
-        'Tratamento configurável de valores ausentes com descarte de registros sem campos críticos e preenchimento padrão para colunas numéricas e textuais',
-        'Consolidação vetorizada sem iterrows() e exportação de relatório Excel multi-abas (Consolidated, SalesByBranch e CriticalStock) com ajuste automático de colunas',
-        'Execução tolerante a falhas por arquivo (CONTINUE_ON_ERROR) com auditoria completa em console e arquivo de log rotativo (logs/execution.log)',
-      ],
-      technicalHighlight:
-        'Processamento 100% vetorizado em Pandas sem iterrows(), pipeline tolerante a falhas com logging rotativo (RotatingFileHandler) e configuração imutável via @dataclass(frozen=True) e .env, respaldado por tipagem estática estrita (mypy), linting (ruff) e testes automatizados (pytest) no GitHub Actions.',
-    },
-    'beacon-ops': {
-      summary:
-        'Plataforma autogerenciada de observabilidade e monitoramento de disponibilidade e desempenho de APIs e serviços HTTP, construída com FastAPI, SQLAlchemy e APScheduler, que realiza verificações periódicas assíncronas, identifica incidentes por falhas consecutivas, calcula indicadores operacionais e dispara alertas via Webhook com proteção contra SSRF.',
-      problem:
-        'Centraliza o monitoramento de APIs internas e externas sem depender de serviços comerciais externos, detectando indisponibilidade, códigos HTTP inesperados, aumento de latência e respostas fora do contrato antes que falhas silenciosas afetem os usuários finais.',
-      features: [
-        'API REST completa para gerenciamento de monitores (CRUD) com validação de status HTTP, limiar de latência, conteúdo esperado no corpo da resposta e execução manual de verificações',
-        'Agendamento periódico desacoplado via APScheduler com controle de concorrência assíncrona por semáforo e isolamento de falhas entre monitores',
-        'Máquina de estados para ciclo de vida de incidentes com abertura e fechamento automáticos baseados em limiares configuráveis de falhas e recuperações consecutivas',
-        'Notificações assíncronas via HTTP Webhook com janela de deduplicação por hash SHA-256, registro de falhas de entrega e proteção contra vazamento de credenciais',
-        'Histórico paginado de verificações e cálculo de métricas operacionais (uptime, downtime, latência média/máxima e incidentes ativos) a partir de dados persistidos',
-        'Proteção contra SSRF com resolução DNS e bloqueio de IPs privados/loopback, revalidação de redirecionamentos, restrição de portas e autenticação administrativa via X-API-Key',
-      ],
-      technicalHighlight:
-        'Arquitetura modular desacoplada da camada HTTP com mitigação contra SSRF em profundidade (validação de IPs resolvidos via DNS e revalidação de redirecionamentos), controle de concorrência assíncrona no APScheduler, máquina de estados persistida para incidentes e imagem Docker multi-stage sem privilégios de root, validada por MyPy estrito, Ruff e Pytest no GitHub Actions.',
-    },
     'vallier-flux': {
       summary:
         'Portfólio profissional estático com identidade visual própria (VALLIER.FLUX), desenvolvido em React 19, TypeScript estrito, Vite 7 e CSS Modules, com pré-renderização SSR em tempo de build, acessibilidade WCAG 2.2 AA e pipeline automatizado de qualidade e deploy.',
@@ -293,21 +133,6 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
       ],
       technicalHighlight:
         'Conteúdo totalmente desacoplado e tipado em src/content/ com script de pré-renderização determinístico no build, cabeçalhos de segurança configurados (CSP, Referrer-Policy, frame-ancestors) e pipeline CI/CD completo no GitHub Actions.',
-    },
-    'freelance-hunter': {
-      summary:
-        'Ferramenta local em Python para manter uma memória profissional declarada, persistindo perfil, competências, formação, certificações, idiomas e projetos vinculados em SQLite via SQLAlchemy, sem inventar experiências ou datas.',
-      problem:
-        'Evita que informações de perfil profissional sejam inferidas ou inventadas e impede a gravação de atributos sensíveis: campos omitidos permanecem como NULL, a taxonomia é semeada de forma idempotente e valores protegidos são recusados antes de chegarem ao banco.',
-      features: [
-        'Persistência de perfil, competências, formação, certificações, idiomas e projetos vinculados em SQLite, com campos opcionais mantidos como NULL quando omitidos',
-        'Validação de entrada com Pydantic e bloqueio de atributos sensíveis (SensitiveDataError) antes da gravação no banco',
-        'Taxonomia de áreas e competências com semeadura idempotente, sem duplicar registros entre execuções',
-        'Configuração de busca para experiências formais, freelances ou ambas (FREELANCE, JOB ou BOTH) e registro de diretrizes aprendidas com fonte opcional',
-        'Camada de repositórios sobre SQLAlchemy com sessão configurável por variáveis de ambiente e suíte de testes em Pytest',
-      ],
-      technicalHighlight:
-        'Separação entre bootstrap, configuração, sessão, repositórios, schemas e validação de dados sensíveis, com tipagem por Pydantic, configuração via DATABASE_URL/LOG_LEVEL e persistência local em SQLite, sem serviço externo nem exposição pública do perfil.',
     },
     'n8n-multi-agent-software-factory-data-science': {
       summary:
@@ -341,52 +166,6 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
     },
   },
   en: {
-    dataforge: {
-      summary:
-        'Modular Python framework (DataScienceProfessionalPortfolio, v0.1.0) for building Data Science projects, bringing together reusable blocks for tabular manipulation, ETL pipelines, machine learning modeling, data visualization and a CLI.',
-      problem:
-        'Eliminates boilerplate repetition and the fragmentation common in monolithic Data Science notebooks, offering a standardized, testable, production-ready base with separation of concerns, centralized configuration and structured logs.',
-      features: [
-        'Non-destructive reading, writing and cleaning of CSV and Parquet data with column normalization, duplicate removal and 6 strategies for missing values',
-        'Training and evaluation of classification and regression models (linear/logistic regression, decision tree, random forest and gradient boosting) with k-fold cross-validation',
-        'Chainable ETL pipelines (extract, transform, load) between CSV, Parquet and SQL databases via SQLAlchemy with support for custom steps and execution metrics',
-        'Static (Matplotlib/Seaborn) and interactive (Plotly) chart generation for distributions, correlation matrices, aggregated categories and time series',
-        'Command-line interface (data-science-portfolio info and etl) and immutable configuration via environment variables without hardcoded credentials',
-      ],
-      technicalHighlight:
-        'Decoupled modular architecture (core, services, visualization, utils and config) in a src/ layout (PEP 621), with static typing, immutable configuration via dataclass(frozen=True), structured logging without print and CI on GitHub Actions testing Python 3.10, 3.11 and 3.12.',
-    },
-    'automated-data-pipeline': {
-      summary:
-        'Local CLI automation pipeline in Python that scans input directories, normalizes columns, dates and monetary values from Excel (.xlsx) and CSV (.csv) files from multiple branches, handles missing values and exports a consolidated Excel report with multiple sheets and an audit log.',
-      problem:
-        'Eliminates about 8 hours per week spent on manual consolidation of sales and stock spreadsheets from different branches, solving inconsistent formatting, divergent column names, missing values and incorrect data types (dates as text and currencies with symbols).',
-      features: [
-        'Automatic scanning of .xlsx and .csv files with delimiter detection and fallback across multiple encodings (UTF-8, UTF-8-SIG and Latin-1)',
-        'Column normalization to snake_case without accents and synonym mapping across branches, plus vectorized conversion of dates and monetary values',
-        'Configurable handling of missing values with removal of records missing critical fields and default filling for numeric and text columns',
-        'Vectorized consolidation without iterrows() and export of a multi-sheet Excel report (Consolidated, SalesByBranch and CriticalStock) with automatic column sizing',
-        'Fault-tolerant execution per file (CONTINUE_ON_ERROR) with full auditing in the console and a rotating log file (logs/execution.log)',
-      ],
-      technicalHighlight:
-        'Fully vectorized Pandas processing without iterrows(), a fault-tolerant pipeline with rotating logging (RotatingFileHandler) and immutable configuration via @dataclass(frozen=True) and .env, backed by strict static typing (mypy), linting (ruff) and automated tests (pytest) on GitHub Actions.',
-    },
-    'beacon-ops': {
-      summary:
-        'Self-managed observability platform for monitoring the availability and performance of APIs and HTTP services, built with FastAPI, SQLAlchemy and APScheduler, performing periodic asynchronous checks, identifying incidents through consecutive failures, calculating operational indicators and firing webhook alerts with SSRF protection.',
-      problem:
-        'Centralizes monitoring of internal and external APIs without relying on external commercial services, detecting unavailability, unexpected HTTP codes, increased latency and responses outside the contract before silent failures affect end users.',
-      features: [
-        'Complete REST API for monitor management (CRUD) with validation of HTTP status, latency threshold, expected response body content and manual check execution',
-        'Periodic scheduling decoupled via APScheduler with asynchronous concurrency control through a semaphore and failure isolation between monitors',
-        'State machine for the incident lifecycle with automatic opening and closing based on configurable consecutive failure and recovery thresholds',
-        'Asynchronous webhook notifications with a SHA-256 hash deduplication window, delivery failure recording and protection against credential leakage',
-        'Paginated check history and calculation of operational metrics (uptime, downtime, average/max latency and active incidents) from persisted data',
-        'SSRF protection with DNS resolution and blocking of private/loopback IPs, redirect revalidation, port restriction and administrative authentication via X-API-Key',
-      ],
-      technicalHighlight:
-        'Modular architecture decoupled from the HTTP layer with in-depth SSRF mitigation (validation of DNS-resolved IPs and redirect revalidation), asynchronous concurrency control in APScheduler, a persisted state machine for incidents and a multi-stage Docker image without root privileges, validated by strict MyPy, Ruff and Pytest on GitHub Actions.',
-    },
     'vallier-flux': {
       summary:
         'Static professional portfolio with its own visual identity (VALLIER.FLUX), built with React 19, strict TypeScript, Vite 7 and CSS Modules, with build-time SSR prerendering, WCAG 2.2 AA accessibility and an automated quality and deploy pipeline.',
@@ -401,21 +180,6 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
       ],
       technicalHighlight:
         'Fully decoupled and typed content in src/content/ with a deterministic build-time prerender script, security headers configured (CSP, Referrer-Policy, frame-ancestors) and a complete CI/CD pipeline on GitHub Actions.',
-    },
-    'freelance-hunter': {
-      summary:
-        'Local Python tool to maintain a declared professional memory, persisting profile, skills, education, certifications, languages and linked projects in SQLite via SQLAlchemy, without inventing experiences or dates.',
-      problem:
-        'Prevents professional profile information from being inferred or invented and blocks the writing of sensitive attributes: omitted fields remain NULL, the taxonomy is seeded idempotently and protected values are refused before reaching the database.',
-      features: [
-        'Persistence of profile, skills, education, certifications, languages and linked projects in SQLite, with optional fields kept as NULL when omitted',
-        'Input validation with Pydantic and blocking of sensitive attributes (SensitiveDataError) before writing to the database',
-        'Taxonomy of areas and skills with idempotent seeding, without duplicating records between runs',
-        'Search configuration for formal experiences, freelance work or both (FREELANCE, JOB or BOTH) and recording of learned guidelines with an optional source',
-        'Repository layer over SQLAlchemy with a session configurable via environment variables and a test suite in Pytest',
-      ],
-      technicalHighlight:
-        'Separation between bootstrap, configuration, session, repositories, schemas and sensitive data validation, with Pydantic typing, configuration via DATABASE_URL/LOG_LEVEL and local persistence in SQLite, with no external service or public exposure of the profile.',
     },
     'n8n-multi-agent-software-factory-data-science': {
       summary:

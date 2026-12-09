@@ -262,7 +262,7 @@ VALLIERFLUX/
 
 </details>
 
-**Featured Repositories:** [DataForge](https://github.com/YohanVallier/DataForge) · [AutomatedDataPipeline](https://github.com/YohanVallier/AutomatedDataPipeline) · [BeaconOps](https://github.com/YohanVallier/BeaconOps) · [VALLIERFLUX](https://github.com/YohanVallier/VALLIERFLUX)
+**Featured Repositories:** [VALLIERFLUX](https://github.com/YohanVallier/VALLIERFLUX) · [n8n Multi-Agent Software Factory (Data Science)](https://github.com/YohanVallier/n8n-multi-agent-software-factory-data-science) · [n8n Multi-Agent Fullstack Factory](https://github.com/YohanVallier/n8n-multi-agent-fullstack-factory)
 
 <a id="en-tests"></a>
 
@@ -552,7 +552,7 @@ VALLIERFLUX/
 
 </details>
 
-**Repositórios em Destaque:** [DataForge](https://github.com/YohanVallier/DataForge) · [AutomatedDataPipeline](https://github.com/YohanVallier/AutomatedDataPipeline) · [BeaconOps](https://github.com/YohanVallier/BeaconOps) · [VALLIERFLUX](https://github.com/YohanVallier/VALLIERFLUX)
+**Repositórios em Destaque:** [VALLIERFLUX](https://github.com/YohanVallier/VALLIERFLUX) · [n8n Multi-Agent Software Factory (Data Science)](https://github.com/YohanVallier/n8n-multi-agent-software-factory-data-science) · [n8n Multi-Agent Fullstack Factory](https://github.com/YohanVallier/n8n-multi-agent-fullstack-factory)
 
 <a id="pt-tests"></a>
 

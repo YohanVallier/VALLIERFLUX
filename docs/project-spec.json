@@ -46,7 +46,7 @@
       {"id":"RF-04","description":"Criar composição tecnológica abstrata de terminal, código e dados, sem ilustrações genéricas de pessoas nem simulação de resultados profissionais."},
       {"id":"RF-05","description":"Apresentar a experiência informada na Farmoquímica com processos administrativos e produtividade, consolidação de dados, Python, Pandas, OpenPyXL, planilhas e indicadores, sem números ou atribuições adicionais."},
       {"id":"RF-06","description":"Organizar competências nas categorias Data Science, Automação e Integrações, Front-end, Back-end, Banco de Dados e Ferramentas e Infraestrutura, sem percentuais ou classificações de senioridade."},
-      {"id":"RF-07","description":"Exibir DataForge e AutomatedDataPipeline com links reais e informações verificadas. Nome, descrição, problema, tecnologias, funcionalidades e diferencial devem ser obtidos das fontes ou identificados como não informados."},
+      {"id":"RF-07","description":"Exibir os projetos em destaque com links reais e informações verificadas. Nome, descrição, problema, tecnologias, funcionalidades e diferencial devem ser obtidos das fontes ou identificados como não informados."},
       {"id":"RF-08","description":"Apresentar todos os dez serviços solicitados, sem promessas de resultados ou garantias técnicas não informadas."},
       {"id":"RF-09","description":"Apresentar linha do tempo com experiência na Farmoquímica e formação atual em Ciência de Dados, sem inventar cargo, instituição, modalidade, datas ou diploma."},
       {"id":"RF-10","description":"Disponibilizar e-mail, GitHub e LinkedIn informados, formulário com validação e feedback acessível, sem simulação de envio."},
@@ -184,8 +184,9 @@
       "execution":"Somente script local ou job manual de CI.",
       "method":"GET",
       "endpoints": [
-        "https://api.github.com/repos/YohanVallier/DataForge",
-        "https://api.github.com/repos/YohanVallier/AutomatedDataPipeline",
+        "https://api.github.com/repos/YohanVallier/VALLIERFLUX",
+        "https://api.github.com/repos/YohanVallier/n8n-multi-agent-software-factory-data-science",
+        "https://api.github.com/repos/YohanVallier/n8n-multi-agent-fullstack-factory",
         "https://api.github.com/repos/{owner}/{repo}/readme",
         "https://api.github.com/repos/{owner}/{repo}/git/trees/{resolved_commit_sha}?recursive=1",
         "https://api.github.com/repos/{owner}/{repo}/contents/{path}?ref={resolved_commit_sha}"
@@ -266,7 +267,7 @@
       "name":"Project",
       "fields":{"id":"string única","name":"string","repositoryUrl":"URL HTTPS","verificationStatus":"pending | partial | verified | unavailable","summary":"string | null","problem":"string | null","technologies":"string[]","features":"string[]","technicalHighlight":"string | null","evidence":"Evidence[]"},
       "rules":[
-        "Os nomes DataForge e AutomatedDataPipeline e suas URLs são os únicos dados iniciais confirmados pelo contexto.",
+        "Apenas projetos listados em src/content/projects.ts e suas URLs HTTPS confirmadas podem aparecer no portfólio.",
         "Não inferir stack ou funcionalidades a partir do nome do repositório.",
         "Campos desconhecidos recebem null ou array vazio, nunca conteúdo promocional fictício.",
         "Enquanto pendentes, os cards exibem link funcional e aviso de detalhes técnicos em verificação.",

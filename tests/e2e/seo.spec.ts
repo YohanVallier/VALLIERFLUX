@@ -35,7 +35,7 @@ test('HTML distribuído contém conteúdo antes da execução de JavaScript', as
     for (const id of ['inicio', 'sobre', 'habilidades', 'projetos', 'servicos', 'experiencia', 'contato']) {
       await expect(page.locator(`section#${id}`)).toHaveCount(1);
     }
-    for (const name of ['DataForge', 'AutomatedDataPipeline']) {
+    for (const name of ['VALLIERFLUX', 'n8n-multi-agent-software-factory-data-science']) {
       await expect(page.locator(`a[href="https://github.com/YohanVallier/${name}"]`).first()).toBeVisible();
     }
   } finally {

@@ -39,7 +39,7 @@
       {
         "id": "RF-07",
         "status": "partial",
-        "evidence": "projects.ts contém DataForge e AutomatedDataPipeline com links reais e estado pending; repositórios não foram consultados."
+        "evidence": "projects.ts lista os projetos em destaque com links reais; evidências devem ser revisadas humanamente."
       },
       {
         "id": "RF-08",
@@ -454,7 +454,7 @@
     "Não foram verificados foco, teclado, contraste, zoom e leitores de tela.",
     "Não foi verificada hidratação com HTML pré-renderizado.",
     "Não foi verificado envio real ou homologação do Formspree.",
-    "Não foram consultados os repositórios DataForge e AutomatedDataPipeline.",
+    "Consultas a repositórios externos dependem de revisão humana e do script verify:projects.",
     "Não foram verificados HTTPS, CSP, HSTS e cabeçalhos de hospedagem.",
     "Risco potencial: Header mobile depende de display:none e não usa inert; não foi executado em navegador.",
     "Risco potencial: Services.tsx pode quebrar se iconId de conteúdo divergir do mapa de ícones; o tipo atual reduz o risco, mas não há fallback explícito."

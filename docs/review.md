@@ -95,7 +95,7 @@ Não foi demonstrado vazamento de dados, envio simulado ou dependência sem uso.
 
 ## Fidelidade das afirmações e proveniência
 
-Os nomes DataForge e AutomatedDataPipeline, os canais pessoais e os textos exigidos aparecem como expectativas nos testes. Isso não demonstra que o conteúdo renderizado obedeça integralmente às fontes.
+Os projetos em destaque, os canais pessoais e os textos exigidos aparecem como expectativas nos testes. Isso não demonstra que o conteúdo renderizado obedeça integralmente às fontes.
 
 Não foram recebidos os módulos de conteúdo, os cards completos ou resultados de consulta dos repositórios. Portanto, esta revisão **não aprova nem acusa** alegações profissionais ou técnicas específicas. A reinspeção deve comparar cada afirmação com o contexto do titular ou evidência real de repositório, preservar campos desconhecidos e rejeitar métricas, tecnologias, funcionalidades, datas ou certificações inferidas.
 

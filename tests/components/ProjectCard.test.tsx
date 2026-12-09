@@ -4,9 +4,9 @@ import { ProjectCard } from '../../src/components/projects/ProjectCard';
 import type { Project } from '../../src/types/content';
 
 const pendingProject: Project = {
-  id: 'dataforge',
-  name: 'DataForge',
-  repositoryUrl: 'https://github.com/YohanVallier/DataForge',
+  id: 'vallier-flux',
+  name: 'VALLIERFLUX',
+  repositoryUrl: 'https://github.com/YohanVallier/VALLIERFLUX',
   verificationStatus: 'pending',
   summary: null,
   problem: null,
@@ -19,10 +19,10 @@ const pendingProject: Project = {
 describe('ProjectCard', () => {
   it('exibe pendência e campos desconhecidos sem inventar conteúdo', () => {
     render(<ProjectCard project={pendingProject} />);
-    expect(screen.getByRole('heading', { name: 'DataForge' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'VALLIERFLUX' })).toBeInTheDocument();
     expect(screen.getByText(/Detalhes técnicos em verificação/)).toBeInTheDocument();
     expect(screen.getAllByText('Não informado nas fontes revisadas.').length).toBeGreaterThan(0);
-    expect(screen.getByRole('link', { name: /Acessar GitHub: DataForge/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Acessar GitHub: VALLIERFLUX/ })).toHaveAttribute(
       'href',
       pendingProject.repositoryUrl,
     );

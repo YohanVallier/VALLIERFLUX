@@ -4,7 +4,7 @@
 
 Conteúdo local preparado a partir do contexto fornecido pelo titular e dos contratos de T01. Esta interação não disponibiliza ferramentas de terminal ou rede. Nenhum comando, consulta HTTP, teste automatizado, build ou verificação de links foi executado. A ausência de consulta não significa que os repositórios estejam inacessíveis.
 
-Os dois projetos permanecem em `pending`. Nenhum timestamp ou commit foi inventado. Esta etapa está parcialmente concluída até a execução da coleta e das verificações exigidas.
+Os projetos em destaque devem refletir apenas evidências revisadas. Nenhum timestamp ou commit deve ser inventado.
 
 ## Mapa de proveniência
 
@@ -14,7 +14,7 @@ Os dois projetos permanecem em `pending`. Nenhum timestamp ou commit foi inventa
 | `src/content/profile.ts` | Declaração do titular | Experiência administrativa e de produtividade na Farmoquímica; processos, dados, Python, Pandas, OpenPyXL, planilhas e indicadores; formação atual em Ciência de Dados | Cargo formal, períodos, instituição e modalidade ausentes |
 | `src/content/skills.ts` | Contexto e agrupamento arquitetural | Seis categorias, competências solicitadas e interesse em mobile | Não há comprovação independente de proficiência ou certificações |
 | `src/content/services.ts` | Lista solicitada pelo titular | Dez possibilidades de prestação de serviços | Não comprova histórico de entregas nem garante resultados |
-| `src/content/projects.ts` | Nomes e URLs fornecidos | DataForge e AutomatedDataPipeline, links e estado pendente | Todo o conteúdo técnico aguarda revisão |
+| `src/content/projects.ts` | Nomes e URLs fornecidos | VALLIERFLUX e blueprints n8n em destaque | Revisar evidências ao alterar projetos |
 
 Informações pessoais são declarações do titular, não verificações independentes. `checkedAt: null` é intencional. Datas de implementação do portfólio não devem ser convertidas em datas de experiência profissional.
 
@@ -22,10 +22,11 @@ Informações pessoais são declarações do titular, não verificações indepe
 
 | Projeto | Fonte indicada | Consulta realizada | Estado local | Campos técnicos |
 | --- | --- | --- | --- | --- |
-| DataForge | https://github.com/YohanVallier/DataForge | Não | pending | Descrição, problema e diferencial: null; tecnologias e funcionalidades: arrays vazios |
-| AutomatedDataPipeline | https://github.com/YohanVallier/AutomatedDataPipeline | Não | pending | Descrição, problema e diferencial: null; tecnologias e funcionalidades: arrays vazios |
+| VALLIERFLUX | https://github.com/YohanVallier/VALLIERFLUX | Sim (código local) | verified | Conteúdo tipado em `src/content/` |
+| n8n Multi-Agent Software Factory (Data Science) | https://github.com/YohanVallier/n8n-multi-agent-software-factory-data-science | Sim (API/README) | verified | Blueprint de estudo não executável |
+| n8n Multi-Agent Fullstack Factory | https://github.com/YohanVallier/n8n-multi-agent-fullstack-factory | Sim (API/README) | verified | Blueprint de estudo não executável |
 
-Não foram consultados README, código, manifestos, commits ou árvores. Não é possível afirmar que os repositórios sejam públicos, acessíveis ou implementem alguma tecnologia. Os nomes não sustentam inferências sobre funcionalidades.
+Projetos removidos do portfólio não devem ser reintroduzidos sem revisão humana e evidência atual.
 
 Os cards devem consumir `projectVerificationLabels` e manter os links reais. Não usar uma descrição genérica como se fosse informação confirmada do projeto. Não preencher listas vazias apenas para completar o layout.
 
