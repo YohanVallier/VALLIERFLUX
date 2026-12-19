@@ -62,9 +62,9 @@
 
 #### 🎬 Video Tour
 
-A 62-second tour of the live portfolio: home, about, skills, featured projects, services, experience, contact, light/dark theme, the English version, and the VALLIERFLUX case study page. Press play to watch it right here, or open the [live site](https://yohanvallier.github.io/VALLIERFLUX/).
+A 48-second tour of the live portfolio: home, about, skills, featured projects, services, experience, contact, light/dark theme, the English version, and the VALLIERFLUX case study page. Press play to watch it right here, or open the [live site](https://yohanvallier.github.io/VALLIERFLUX/).
 
-https://github.com/user-attachments/assets/2e5010f8-0e6b-4932-b455-b54b29492b70
+https://github.com/user-attachments/assets/90673886-085b-4fac-a65f-747ae7bb4605
 
 <table>
   <tr>
@@ -358,9 +358,9 @@ O **VALLIER.FLUX** foi desenvolvido com identidade visual própria em preto e ro
 
 #### 🎬 Vídeo do Site
 
-Um tour de 62 segundos pelo portfólio no ar: início, sobre, habilidades, projetos em destaque, serviços, experiência, contato, tema claro/escuro, versão em inglês e a página do estudo de caso VALLIERFLUX. Aperte o play para assistir aqui mesmo, ou abra o [site ao vivo](https://yohanvallier.github.io/VALLIERFLUX/).
+Um tour de 48 segundos pelo portfólio no ar: início, sobre, habilidades, projetos em destaque, serviços, experiência, contato, tema claro/escuro, versão em inglês e a página do estudo de caso VALLIERFLUX. Aperte o play para assistir aqui mesmo, ou abra o [site ao vivo](https://yohanvallier.github.io/VALLIERFLUX/).
 
-https://github.com/user-attachments/assets/2e5010f8-0e6b-4932-b455-b54b29492b70
+https://github.com/user-attachments/assets/90673886-085b-4fac-a65f-747ae7bb4605
 
 <table>
   <tr>
