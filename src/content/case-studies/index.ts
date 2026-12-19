@@ -34,18 +34,6 @@ export const caseStudies: Record<Locale, CaseStudySummary[]> = {
       publishedAt: '2026-12-06',
       readingMinutes: 6,
       topics: ['React 19', 'Vite', 'Acessibilidade', 'CI/CD'],
-      screenshots: [
-        {
-          src: 'screenshots/vallier-flux/hero-preview.jpg',
-          alt: 'Captura da página inicial do portfólio VALLIER.FLUX no tema escuro.',
-          caption: 'Página inicial com hero, identidade e terminal decorativo.',
-        },
-        {
-          src: 'screenshots/vallier-flux/habilidades-preview.png',
-          alt: 'Captura da seção de habilidades do portfólio, com cartões de categorias e ícones de tecnologias.',
-          caption: 'Seção de habilidades com categorias e tecnologias.',
-        },
-      ],
     },
   ],
   en: [
@@ -57,18 +45,6 @@ export const caseStudies: Record<Locale, CaseStudySummary[]> = {
       publishedAt: '2026-12-06',
       readingMinutes: 6,
       topics: ['React 19', 'Vite', 'Accessibility', 'CI/CD'],
-      screenshots: [
-        {
-          src: 'screenshots/vallier-flux/hero-preview.jpg',
-          alt: 'Screenshot of the VALLIER.FLUX portfolio home page in the dark theme.',
-          caption: 'Home page with hero, identity and decorative terminal.',
-        },
-        {
-          src: 'screenshots/vallier-flux/habilidades-preview.png',
-          alt: 'Screenshot of the portfolio skills section with category cards and technology icons.',
-          caption: 'Skills section with categories and technologies.',
-        },
-      ],
     },
   ],
 };
